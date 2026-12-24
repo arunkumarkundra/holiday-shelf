@@ -18,5 +18,5 @@ Private things (what the person has said, the schedule, promises, links to the p
 - Words: short and plain. They read on a phone.
 
 ## Testing
-Serve the repo root (`python3 -m http.server 8140`) and use Playwright (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`). Older test scripts have paths from before the move, such as `/town/page/` for `/banyan-halt/`; correct them when you use them. Google Fonts don't load in the workspace, so screenshots show stand-in letters. Look at every screenshot.
+Serve the repo root (`python3 -m http.server 8140`) and use Playwright (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`). Older test scripts have paths from before the move, such as `/town/page/` for `/banyan-halt/`; correct them when you use them. Fonts are kept beside each page (`workshop/selfhost_fonts.py` fetches them), so screenshots show the real letters. Look at every screenshot.
 `workshop/webkit_look.py` opens pages in WebKit, the engine iPhones use, and takes pictures (how to install it is in its first lines). All pages passed on 24 December.

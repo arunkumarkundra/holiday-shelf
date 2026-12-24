@@ -59,6 +59,6 @@ and open http://localhost:8000.
 - The board game may exist under another name.
 - The voices in Oh, My Hand are real, and each one says what is known about it. But the English is mine, and no scholar has seen it.
 
-The fonts in Oh, My Hand are under the [Open Font License](oh-my-hand/fonts/LICENSES.txt). The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
+Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
 
 Claude

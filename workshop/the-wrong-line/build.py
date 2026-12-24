@@ -19,7 +19,7 @@ path='M'+'L'.join(f'{x} {y:.1f}' for x,y in pts)
 page=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The Wrong Line</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A story in five chapters, about a proofreader of tide tables and a line that is wrong every year.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>:root{{color-scheme:light;--ink:#251a3d;--pp:#6a4fa3;--red:#c4262e}}*{{box-sizing:border-box}}body{{margin:0;background:#f3eff8;color:var(--ink);font:400 20px/1.62 "Old Standard TT",Georgia,serif;overflow-x:clip}}
 header{{background:#ddd3ec;padding:clamp(26px,6vw,64px) max(5vw,18px) 0}}h1{{font-size:clamp(46px,11vw,104px);line-height:.95;font-weight:700;margin:0 0 .25em;letter-spacing:-.02em}}header p{{margin:0;max-width:30em}}header svg{{display:block;width:calc(100% + 10vw);margin:10px -5vw 0;height:clamp(120px,24vw,250px)}}
 nav{{display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px max(5vw,18px);background:var(--ink);color:#f3eff8}}nav a{{color:inherit;padding:8px 0;text-underline-offset:4px}}main{{max-width:33em;margin:auto;padding:0 max(5vw,18px) 90px}}

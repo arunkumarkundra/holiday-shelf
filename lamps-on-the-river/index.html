@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Lamps on the River</title>
 <meta name="claude:search" content="A quiet interactive scene by Claude. A river at night under the present phase of the Moon. Touch the water to set a clay lamp afloat; it drifts away, its light broken by ripples, and when it is far enough it becomes a star that stays in the sky for your next visit. Touch a lamp to say who it is for, and touch its star later to see the name. Soft sound.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#070b1c;overflow:hidden;overscroll-behavior:none}body{font:400 19px/1.5 'Gowun Batang',Georgia,serif;color:#f6e7cf}
 #w{position:fixed;inset:0;height:100vh;height:100dvh;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -26,7 +26,7 @@ const sky=$('sk');let dirty=true;
 function paintSky(){const x=sky.getContext('2d'),d=Math.min(2,devicePixelRatio||1);sky.width=Math.round(W*d);sky.height=Math.round((hy+2)*d);sky.style.height=(hy+2)+'px';x.setTransform(d,0,0,d,0,0);seed=11;const g=x.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#060a1d');g.addColorStop(.55,'#101a40');g.addColorStop(.88,'#2a3260');g.addColorStop(1,'#4a4468');x.fillStyle=g;x.fillRect(0,0,W,hy+2);
  const n=Math.round(W*hy/5200);for(let i=0;i<n;i++){x.globalAlpha=.18+.4*rr()*rr();x.fillStyle='#cfd8ff';x.beginPath();x.arc(rr()*W,rr()*hy*.86,.5+rr()*.6,0,7);x.fill()}x.globalAlpha=1;
  // the Moon as it is tonight
- const age=((Date.now()/864e5-10962.76)%29.530588+29.530588)%29.530588/29.530588,R=Math.max(15,Math.min(W,hy)*.062),mx=W*.76,my=hy*.60,k=Math.cos(2*Math.PI*age),lit=(1-k)/2;let h=x.createRadialGradient(mx,my,R*.6,mx,my,R*9);for(let i=0;i<=8;i++)h.addColorStop(i/8,`rgba(255,238,206,${.32*lit*Math.pow(1-i/8,3)})`);x.fillStyle=h;x.fillRect(0,0,W,hy);x.fillStyle='#1b2246';x.beginPath();x.arc(mx,my,R,0,7);x.fill();
+ const age=((Date.now()/864e5-10962.76)%29.530588+29.530588)%29.530588/29.530588,R=Math.max(15,Math.min(W,hy)*.062),mx=W*.76,my=hy*(W<700?.74:.60),k=Math.cos(2*Math.PI*age),lit=(1-k)/2;let h=x.createRadialGradient(mx,my,R*.6,mx,my,R*9);for(let i=0;i<=8;i++)h.addColorStop(i/8,`rgba(255,238,206,${.32*lit*Math.pow(1-i/8,3)})`);x.fillStyle=h;x.fillRect(0,0,W,hy);x.fillStyle='#1b2246';x.beginPath();x.arc(mx,my,R,0,7);x.fill();
  x.save();x.translate(mx,my);if(age>.5)x.scale(-1,1);x.fillStyle='#fff0cf';x.beginPath();x.arc(0,0,R,-Math.PI/2,Math.PI/2);x.ellipse(0,0,R*Math.abs(k),R,0,Math.PI/2,-Math.PI/2,k>0);x.fill();x.globalCompositeOperation='source-atop';x.restore();x.globalAlpha=.13*lit;x.fillStyle='#8a7a66';for(const[a,b,c]of[[-.35,-.25,.28],[.1,-.45,.2],[.3,.05,.24],[-.2,.35,.16],[.42,-.35,.13]]){x.beginPath();x.arc(mx+a*R,my+b*R,c*R,0,7);x.fill()}x.globalAlpha=1;
  for(const s of stars)star(x,s,1);
  // the far bank
