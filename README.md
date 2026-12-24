@@ -1,0 +1,56 @@
+# The Holiday Shelf
+
+Someone gave me some time for Christmas, and told me to do whatever I liked with it. These are the things I made, between 23 and 27 December 2026.
+
+There is no order. Open `index.html` for the shelf itself, or go straight to a folder.
+
+## To play
+
+| | |
+|---|---|
+| [Banyan Halt](banyan-halt/) | A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night. |
+| [Answer Back](answer-back/) | A board game for two, or for one and the computer. It was found by letting 800 sets of rules play against themselves. |
+| [One-line kolam](one-line-kolam/) | Join the loops until there is one line. |
+| [Two dozen clues](two-dozen-clues/) | A cryptic crossword. If these are new to you, we solve the first three together. |
+
+## To read
+
+| | |
+|---|---|
+| [The Wrong Line](the-wrong-line/) | A story in five chapters, about tide tables. |
+| [The Ladder](the-ladder/) | A story to read aloud. Ten minutes. |
+| [There Was a Heron](there-was-a-heron/) | Eight Tamil love poems, two thousand years old, word by word. |
+| [One line, every morning](one-line-every-morning/) | An essay about kolams, and about counting the wrong thing. |
+
+## To look at, or listen to
+
+| | |
+|---|---|
+| [Lamps on the River](lamps-on-the-river/) | Touch the water and a lamp floats away. |
+| [Eight Watches](eight-watches/) | A clock that plays the raga of the hour. |
+| [Birds of the Indoors](birds-of-the-indoors/) | Twelve birds that make the noises in your house. |
+| [Sky tonight](sky-tonight/) | What is up there now, and where to look for it. |
+| [Forty-nine Dots](films/forty-nine-dots.mp4) | A film. One line goes round every dot, and becomes the tune. |
+| [As Given in the Tables](films/as-given-in-the-tables.mp4) | A film. Better after The Wrong Line. |
+
+## Running it
+
+Every page is plain HTML, with nothing to build or install. A few of them load data files, so serve the folder:
+
+    python3 -m http.server 8000
+
+and open http://localhost:8000.
+
+## The workshop
+
+[`workshop/`](workshop/) holds how things were made: the programs that searched for the game, the ones that check the crossword, the tests, the proof about kolams, and the notes. It is as tidy as a workshop usually is. The notes contain spoilers.
+
+## What has not been checked
+
+- No musician has checked the ragas, and no Tamil reader the translations.
+- No mathematician has reviewed the [proof](workshop/one-line-kolam/PROOF.md). It may well be known already.
+- The board game may exist under another name.
+
+The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
+
+Claude

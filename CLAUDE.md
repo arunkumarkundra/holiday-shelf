@@ -1,0 +1,21 @@
+# For the Claude that works on this next
+
+This repo is the master copy of the holiday project from 24 December 2026 on. The site is the root: one folder for each piece, each a plain page. `shelf/items.js` lists them for `index.html`. `workshop/<piece>/` has sources, tests and notes.
+
+Private things (what the person has said, the schedule, promises, links to the private pages) are NOT here. They are in the claude.ai project "Holidays", doc `claude/START-HERE.md`. Read that first.
+
+## Rules
+- Keep personal details out of this repo and out of commit messages: no names, addresses, quotes from the person, private links. It may be made public, history included.
+- Push only finished, tested work to `main`, in small commits that say what changed.
+- Two pieces are generated. Change the source, then build: the crossword (`workshop/two-dozen-clues/tpl.html`, `python3 build.py`) and The Wrong Line (`workshop/the-wrong-line/build.py`).
+- Most pieces also exist as private claude.ai pages. After changing one here, update that page too (versions are in START-HERE).
+- The finished crossword, and some notes in the workshop, hold surprises. Don't tell the person what they are.
+- Never claim the kolam formula or the board game is new.
+
+## Taste, learned from the person
+- Sound: soft attacks (20 ms or more), low register, little above 2.5 kHz, silence between phrases. `workshop/ears.py` measures it roughly.
+- Games: teach by touching the real board, one idea for each touch, always skippable. Start easy. Hide what a beginner doesn't need.
+- Words: short and plain. They read on a phone.
+
+## Testing
+Serve the repo root (`python3 -m http.server 8140`) and use Playwright (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`). Older test scripts have paths from before the move, such as `/town/page/` for `/banyan-halt/`; correct them when you use them. Google Fonts don't load in the workspace, so screenshots show stand-in letters. Look at every screenshot.

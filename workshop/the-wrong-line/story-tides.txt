@@ -1,0 +1,50 @@
+"""Tide tables for the invented harbour in the story 'The Wrong Line'. Real constituent speeds and day-by-day astronomy (mean longitudes),
+invented local constants. True evening high waters in December; the 'wrong line' is the night whose tide best suits the last train."""
+import math,datetime as dt
+C={'M2':(28.9841042,1.92,'2h2s'),'S2':(30.0,.66,''),'N2':(28.4397295,.38,''),'K1':(15.0410686,.11,''),'O1':(13.9430356,.09,'')}
+g={'M2':214,'S2':262,'N2':190,'K1':150,'O1':22}
+def astro(t):   # degrees: s moon, h sun, p perigee (Meeus/Schureman mean longitudes)
+    T=(t-dt.datetime(2000,1,1,12)).total_seconds()/86400/36525
+    return (218.3164477+481267.88123421*T,280.46646+36000.76983*T,83.3532465+4069.0137287*T)
+def height(t):
+    s,h,p=astro(t); a=15*(t.hour+t.minute/60+t.second/3600)   # hour angle of mean sun, civil time
+    V={'M2':2*a+2*h-2*s,'S2':2*a,'N2':2*a+2*h-3*s+p,'K1':a+h+90,'O1':a+h-2*s-90}
+    return sum(C[k][1]*math.cos(math.radians(V[k]-g[k])) for k in C)
+def highs(day,lo=0,hi=24):
+    o=[]; t=dt.datetime(day.year,day.month,day.day)+dt.timedelta(hours=lo); H=[height(t+dt.timedelta(minutes=i)) for i in range(-1,int((hi-lo)*60)+2)]
+    for i in range(1,len(H)-1):
+        if H[i]>=H[i-1] and H[i]>H[i+1]: o.append((t+dt.timedelta(minutes=i-1),H[i]))
+    return o
+if __name__=='__main__':
+    print('December, evening high water nearest 19:50 between 5 and 23 Dec; printed = true + 20')
+    for y in list(range(1947,1977)):
+        best=None
+        for d in range(5,24):
+            for t,h in highs(dt.date(y,12,d),17,23):
+                x=abs((t-dt.datetime(y,12,d,19,50)).total_seconds())/60
+                if best is None or x<best[0]: best=(x,t,h)
+        t=best[1]; print(y,t.strftime('%a %d Dec'),'true',t.strftime('%H:%M'),'printed',(t+dt.timedelta(minutes=20)).strftime('%H:%M'),'ferry',(t+dt.timedelta(minutes=60)).strftime('%H:%M'),f'{best[2]+2.6:.1f} m')
+    for y in (1975,): 
+        for d in range(8,20): print(dt.date(y,12,d).strftime('%a %d'),' '.join(f"{t:%H:%M} {h+2.6:.1f}m" for t,h in highs(dt.date(y,12,d))))
+
+# ---- lines.py (put in its own file, needs: from tides import *) ----
+from tides import *
+# last train in 20:25, on the quay by 20:31. The boat leaves 40 min after the PRINTED evening high water.
+# A wrong line is needed only when true+40 < 20:31 <= true+60, i.e. true time 19:31..19:50
+for y in range(1946,1977):
+    c=[(t,h) for d in range(1,32) for t,h in highs(dt.date(y,12,d),17,23) if dt.time(19,31)<=t.time()<=dt.time(19,50)]
+    print(y,' | '.join(f'{t:%a %d} {t:%H:%M} -> {t+dt.timedelta(minutes=20):%H:%M} boat {t+dt.timedelta(minutes=60):%H:%M}' for t,h in c) or 'none')
+for y,d in((1976,5),(1976,6),(1976,7),(1976,20),(1976,21)): print(y,d,[f'{t:%H:%M} {h+2.6:.1f}' for t,h in highs(dt.date(y,12,d))])
+
+# ---- gaps.py ----
+from tides import *
+def eve(y): return [t for d in range(1,32) for t,h in highs(dt.date(y,12,d),16.5,24)]
+for y in(1946,1954,1955,1958,1959,1961,1964):
+    e=eve(y); near=[(a,b) for a,b in zip(e,e[1:]) if a.time()<dt.time(19,31) and b.time()>dt.time(19,50) and (b-a).days<2]
+    print(y,' ; '.join(f'{a:%d} {a:%H:%M} | {b:%d} {b:%H:%M}' for a,b in near))
+for y in(1975,1976): 
+    h=[t for t in eve(y) if dt.time(19,51)<=t.time()<=dt.time(22,30)]; print(y,'nights the boat waits for the 8.25 honestly (true HW 7.51-10.30):',len(h),[f'{t:%d} {t:%H:%M}' for t in h])
+sel={1957:7,1960:18,1962:11,1963:15,1965:22,1966:27,1967:16,1968:4,1969:9,1970:28,1971:2,1972:5,1973:24,1974:13,1975:18,1976:6}
+for y,d in sel.items():
+    t=[t for t in eve(y) if t.day==d][0]; print(y,d,t.strftime('%a %H:%M'),end=' | ')
+print(); print('Sat 25 Oct 1975 is a',dt.date(1975,10,25).strftime('%A'))

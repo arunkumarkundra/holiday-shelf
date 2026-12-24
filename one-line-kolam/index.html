@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One-line kolam</title>
+<meta name="claude:search" content="An interactive kolam (sikku kolam) studio: tap between the dots to make the line cross or turn back, and try to join everything into one unbroken loop. It makes random and symmetric single-line kolams on many dot shapes, sets graded and daily puzzles, saves kolams as short codes, and plays a two-player line game against you. White lines on a red oxide floor. Related to one-stroke drawings, mirror curves and loop puzzles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;700;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--floor:light-dark(#a02c1b,#5c170d);--deep:light-dark(#7f1f12,#430f08);--rice:#fff;--haldi:#ffc72e;--band:light-dark(#ffc72e,#d99a10);--ink:#2a0a05}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--floor);color:var(--rice);font:17px/1.5 'Mukta',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:'Baloo Thambi 2','Mukta',system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}p{margin:.5em 0;max-width:62ch}
+button,select,input{font:600 16px/1.2 'Mukta',system-ui,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--rice);background:transparent;color:var(--rice);padding:8px 16px;cursor:pointer}
+input{cursor:text;width:100%;border-radius:12px}select option{color:#2a0a05;background:#fff}
+button.go{background:var(--haldi);border-color:var(--haldi);color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--haldi);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#tool{padding:14px max(4vw,14px) 34px}#tool .in{display:grid;gap:10px 40px;grid-template-columns:minmax(0,1fr)}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px)}#say{font-size:clamp(24px,4.4vw,36px);font-weight:700;color:var(--haldi)}#note{margin:2px 0 0;min-height:4.4em;font-size:19px;line-height:1.4;display:grid;align-content:center}
+#board:focus{outline:0}#board{display:block;width:100%;max-width:min(100%,72vh);margin:auto;touch-action:manipulation;cursor:pointer;border-radius:10px;user-select:none;-webkit-tap-highlight-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.step{display:flex;align-items:center;gap:4px}.step button{width:44px;padding:0;font-size:22px}.step b{min-width:5.2em;text-align:center}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}#cmsg{font-size:15px}
+#les{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:8px}[hidden]{display:none!important}#lk,#ag{border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;font-weight:400}#ag{margin-top:6px}#ld{display:flex;gap:7px;justify-content:center}#ld i{width:11px;height:11px;border-radius:50%;background:var(--deep)}#ld i.on{background:var(--haldi)}#ln{min-width:110px}
+#tabs{display:flex;gap:4px;background:var(--deep);border-radius:24px;padding:4px;margin-top:14px;max-width:420px}#tabs button{flex:1;border:0;min-height:44px}#tabs [aria-pressed=true]{background:var(--rice);color:#a02c1b}#pz{margin-top:10px}
+.gw{animation:gw 1s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:center}@keyframes gw{from{transform:scale(.72)}to{transform:scale(1.12)}}
+#head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}
+@media(min-width:900px){#tool .in{grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);align-items:center}#left{grid-column:1;grid-row:1/3}#head{display:block}#head h1{margin-bottom:22px}#ctl{align-self:start}}
+</style>
+<section id="tool"><div class="in">
+<div id="head"><h1>One-line kolam</h1><div><div id="say" class="big" aria-live="polite"></div></div></div>
+<div id="left"><svg id="board" tabindex="0" role="application" aria-label="Kolam board. Arrow keys move between gaps, Enter changes the crossing."></svg></div>
+<div id="ctl"><p id="note"></p>
+<div id="les" hidden><button id="lk">Skip</button><span id="ld" aria-hidden="true"></span><button class="go" id="ln">Next</button></div>
+<div id="main"><div class="row"><button class="go" id="new">New kolam</button><button id="play">Watch it drawn</button><button class="go" id="skip" hidden>Next puzzle</button><button id="hint">Hint</button><button id="undo">Undo</button><button id="again" hidden>Start over</button></div>
+<div id="tabs" role="group" aria-label="What to do"><button id="tz">Puzzles</button><button id="tf">Make your own</button></div>
+<div class="row" id="pz"><label for="pmode">Kind of puzzle</label><select id="pmode"><option value="easy">Join the colours</option><option value="white">All white</option><option value="four">Four at once</option><option value="day">Today’s puzzle</option></select></div>
+<div id="fr"><details id="set"><summary>Shape, size and symmetry</summary><div class="row"><select id="kind" aria-label="Shape of the dots"><option value="rect">Rectangle</option><option value="diamond">Diamond</option><option value="cross">Cross</option><option value="steps">Steps</option><option value="ring">Ring</option><option value="own">My own dots</option></select>
+<select id="sym" aria-label="Kind of pattern"><option value="">Any single line</option><option value="tree">One dot in every space</option><option value="half">Half-turn symmetry</option><option value="quarter">Quarter-turn symmetry</option><option value="mirror">Left-right mirror</option></select></div>
+<div class="row"><div class="step" id="rs"><button id="r-" aria-label="Fewer rows">−</button><b id="rl"></b><button id="r+" aria-label="More rows">+</button></div>
+<div class="step" id="cs"><button id="c-" aria-label="Fewer columns">−</button><b id="cl"></b><button id="c+" aria-label="More columns">+</button></div><button id="edit" hidden>Change dots</button></div></details>
+<details><summary>Save or share a kolam</summary><div class="row"><input id="code" aria-label="Kolam code" spellcheck="false" autocomplete="off"><button id="copy">Copy code</button><button id="open">Open code</button><button id="save" hidden>Save picture</button></div><p id="cmsg" role="status">Paste someone else’s code here to see their kolam.</p></details></div><button id="ag">Show me how it works</button></div></div>
+</div></section>
+<style>#rare{background:var(--band);color:var(--ink)}#rare h2,#why h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;max-width:22ch}
+#bars{margin-top:22px;display:grid;gap:7px}#bars div{display:grid;grid-template-columns:3.6em minmax(0,1fr);align-items:center;gap:10px;font-weight:700}#bars i{display:block;height:30px;background:#a02c1b;border-radius:0 15px 15px 0;font-style:normal;color:#fff;padding:0 12px;line-height:31px;white-space:nowrap;min-width:max-content}
+#exact{overflow-wrap:anywhere;font-size:clamp(22px,3.6vw,34px);font-weight:700;margin:.3em 0}</style>
+<section id="rare" class="band"><div class="in"><h2>One line gets rare very fast</h2><p>Every gap can cross or turn back, so a big grid has an enormous number of kolams. Only a sliver of them are one unbroken line. Bars show how rare, by number of digits.</p><div id="bars"></div>
+<p id="exl" style="margin-top:28px"></p><div id="exact" class="big"></div><p>These counts are exact. They come from a formula worked out for this page and checked against several independent counts.</p></div></section>
+<style>#duel{background:var(--floor)}#duel h2{font-size:clamp(30px,4.6vw,46px);font-weight:800}#duel .in{display:grid;gap:18px 48px;grid-template-columns:minmax(0,1fr)}#gb{display:block;width:100%;max-width:min(430px,70vh);margin:auto;cursor:pointer;touch-action:manipulation}#gsay{font-size:26px;font-weight:700;color:var(--haldi);min-height:1.2em}#gch button{display:inline-flex;align-items:center;gap:10px;font-size:18px;min-height:54px;border-radius:27px}#gch button:not(:disabled){background:var(--haldi);border-color:var(--haldi);color:var(--ink)}#gch svg{width:34px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}#goal{font-size:20px;line-height:1.4}
+@media(min-width:820px){#duel .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#gb{grid-column:2;grid-row:1/3}}</style>
+<section id="duel" class="band"><div class="in"><div><h2>Few or many: a game for two</h2><p id="goal"></p></div>
+<svg id="gb" role="group" aria-label="Game board, 3 by 3 dots"></svg>
+<div><div id="gsay" class="big" aria-live="polite"></div>
+<div class="row" id="gch" role="group" aria-label="Your choice for this spot"><button id="gx"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 4C16 6 24 22 36 24M4 24C16 22 24 6 36 4"/></svg>Cross</button><button id="gt"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 3C16 5 16 23 4 25M36 3C24 5 24 23 36 25"/></svg>Turn back</button></div>
+<div class="row"><select id="gside" aria-label="Your side"><option value="few">I want few lines</option><option value="many">I want many lines</option></select><select id="glev" aria-label="Opponent"><option value="easy">Gentle opponent</option><option value="hard">Perfect opponent</option><option value="two">Two people</option></select><button id="gnew">New game</button></div>
+<p>Start with the gentle opponent. With perfect play it is always a draw, whoever starts. The perfect opponent has worked out every position, so a draw against it is a real achievement.</p></div></div></section>
+<style>#why{background:var(--deep)}#facts{display:grid;gap:34px 32px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}#facts svg{display:block;width:100%;max-width:300px}#facts h3{font-size:25px;font-weight:700;margin-top:12px;color:var(--haldi)}</style>
+<section id="why" class="band"><div class="in"><h2>Four rules every kolam here obeys</h2><div id="facts">
+<div><svg id="f1"></svg><h3>One change, one line</h3><p>Changing a gap where two lines meet joins them. Changing a gap where a line meets itself splits it. Nothing else can happen, so a board with 5 lines always needs at least 4 changes, and 4 are always enough.</p></div>
+<div><svg id="f2"></svg><h3>Odd squares can spin</h3><p>A single line can look the same after a quarter turn on a 5 × 5 grid, but never on a 4 × 4. On even squares, turning pairs up all the crossings, and that forces an even number of lines.</p></div>
+<div><svg id="f3"></svg><h3>Mirrors need a spine</h3><p>If one line is its own mirror image and dots lie on the mirror, every gap between those dots must be a crossing. Along a diagonal there are no such gaps, so past one dot it cannot be done.</p></div>
+<div><svg id="f4"></svg><h3>One dot in every space</h3><p>If the lines never enclose an empty space, and the pattern holds together, it is always a single line. Gift Siromoney described this family in his studies of kolams from Tamil Nadu.</p></div>
+</div><p style="margin-top:36px">Kolams are a living tradition of South India, drawn by hand at the doorstep. This page covers one family, in which each gap between neighbouring dots either crosses or turns back. Real practice is far wider. Earlier mathematics on these patterns includes work by Gift Siromoney, Paulus Gerdes, Shojiro Nagata and Yukitaka Ishimoto.</p></div></section>
+<script src="core.js"></script>
+<script>
+{
+const K=Kolam,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',COL=['#fff','#ffd21f','#7fdcff','#ffa6d0','#a6f5a0','#ffb36b','#d9c2ff','#5ff0d8'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let T={},g,on,hist=[],col,st={kind:'rect',m:7,n:7,sym:'quarter',own:''},puzzle=null,cur=-1,anim=0,msg='',editing=null,grp=null,exactJob=0;
+let won={easy:0,white:0,four:0,day:''},les=-1,okd=false,glow=-1,slip=0,seen=false,tab='puz';try{seen=!!localStorage.getItem('kolam-seen');tab=localStorage.getItem('kolam-tab')||'puz'}catch{}try{Object.assign(won,JSON.parse(localStorage.getItem('kolam-won')))}catch{}
+const OW=9,ownDots=s=>{const a=[...s].flatMap((c,i)=>c==='1'?[[i/OW|0,i%OW]]:[]);const r=Math.min(...a.map(d=>d[0])),c=Math.min(...a.map(d=>d[1]));return a.map(d=>[d[0]-r,d[1]-c])};
+const build=s=>K.grid(s.kind==='own'?ownDots(s.own):K.shape(s.kind,s.m,s.n));
+// ---- drawing
+const V=K.D.map(([r,c])=>[c,r]);
+function end(d,s,open,sg,k){const v=V[s],w=[-v[1],v[0]],c=[g_(d)[1],g_(d)[0]];const q=Math.SQRT1_2;return open?[[c[0]+v[0]*.5,c[1]+v[1]*.5],[(w[0]+sg*v[0])*q,(w[1]+sg*v[1])*q]]:[[c[0]+v[0]*.36,c[1]+v[1]*.36],w]}
+let G_;const g_=d=>G_.dots[d];
+function pathOf(G,o,L){G_=G;const f=x=>x.toFixed(3);let s='';for(const a of L){const d=a>>2,q=a&3,t=(q+1)%4,A=G.side[d][q],B=G.side[d][t];
+ let [p,u]=end(d,q,A>=0&&o[A],-1),[r,w]=end(d,t,B>=0&&o[B],1);if(!G.cw[d]){[p,u,r,w]=[r,[-w[0],-w[1]],p,[-u[0],-u[1]]]}
+ const h=Math.hypot(r[0]-p[0],r[1]-p[1])*.39;s+=(s?'':`M${f(p[0])} ${f(p[1])}`)+`C${f(p[0]+u[0]*h)} ${f(p[1]+u[1]*h)} ${f(r[0]-w[0]*h)} ${f(r[1]-w[1]*h)} ${f(r[0])} ${f(r[1])}`}return s+'Z'}
+function colours(G,loops,old){const c=new Uint8Array(G.N*4);if(loops.length===1)return c;const used=new Set;
+ [...loops].sort((a,b)=>b.length-a.length).forEach(L=>{const t=Array(8).fill(0);if(old&&old.length===c.length)for(const a of L)t[old[a]]++;let b=-1;for(let i=0;i<8;i++)if(!used.has(i)&&(b<0||t[i]>t[b]))b=i;if(b<0)b=L[0]%8;used.add(b);for(const a of L)c[a]=b});return c}
+function paint(svg,G,o,c,marks){const R=Math.max(...G.dots.map(d=>d[0])),C=Math.max(...G.dots.map(d=>d[1])),L=K.trace(G,o);
+ svg.setAttribute('viewBox',`-.62 -.62 ${C+1.24} ${R+1.24}`);
+ svg.innerHTML=L.map(l=>`<path d="${pathOf(G,o,l)}" fill="none" stroke="${COL[c[l[0]]]}" stroke-width=".085" stroke-linejoin="round"/>`).join('')
+ +G.dots.map(d=>`<circle cx="${d[1]}" cy="${d[0]}" r=".075" fill="#ffc72e"/>`).join('')
+ +(marks?G.gaps.map(([a,b],e)=>o[e]?'':`<circle cx="${(G.dots[a][1]+G.dots[b][1])/2}" cy="${(G.dots[a][0]+G.dots[b][0])/2}" r=".03" fill="#fff" opacity=".55"/>`).join(''):'');return L}
+const mid=e=>{const[a,b]=g.gaps[e];return[(g.dots[a][1]+g.dots[b][1])/2,(g.dots[a][0]+g.dots[b][0])/2]};
+// ---- words
+const nf=x=>{if(x<1e6)return Math.round(x).toLocaleString('en');for(const[a,w]of[[1e15,0],[1e12,'trillion'],[1e9,'billion'],[1e6,'million']])if(x>=a&&w)return(x/a).toPrecision(3).replace(/\.0+$/,'')+' '+w;else if(x>=a){const e=Math.floor(Math.log10(x));return(x/10**e).toFixed(1)+' × 10'+[...''+e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}};
+const NAME={diamond:'diamond',cross:'cross',steps:'steps',ring:'ring'},LIM={rect:[2,12],diamond:[2,7],cross:[2,6],steps:[2,8],ring:[2,6]};
+const key=()=>st.kind==='own'?'own'+st.own:st.kind==='rect'?Math.min(st.m,st.n)+'x'+Math.max(st.m,st.n):st.kind==='diamond'?'d'+st.m:st.kind+st.m;
+const name=()=>st.kind==='rect'?`${st.m} × ${st.n} grid`:st.kind==='own'?'set of dots':NAME[st.kind]+' of '+g.N+' dots';
+function facts(){clearTimeout(exactJob);const k=key(),G=g;const put=()=>{const c=T[k];$('exl').textContent=`Single-line kolams on your ${name()}:`;$('exact').textContent=BigInt(c).toLocaleString('en');if(!msg&&!puzzle&&!editing&&les<0)$('note').textContent=words()};
+ if(T[k])put();else{$('exact').textContent='Counting…';exactJob=setTimeout(()=>{T[k]=String(K.count(G));put()},60)}}
+const words=()=>{const c=T[key()];return(c?`On this ${name()}, about 1 kolam in ${nf(2**g.E/Number(c))} is a single line. `:'')+'Touch any spot between two dots to change it.'};
+// ---- three small lessons on the real board
+const LES=[{n:3,k:2,g:1,say:'Two lines here, one white and one yellow. Touch the glowing spot between the dots.',done:'Now it’s one line, all the way round. That is the whole aim.'},{n:3,k:2,say:'Two again. Find a spot where the two colours meet, and touch it.',done:'That’s it. Where two colours meet, one touch joins them.'},{n:4,k:3,say:'Three lines this time, so it takes two touches.',done:'You know everything now. The puzzles start easy.'}];
+const meets=()=>{const n=K.trace(g,on).length,a=[];if(n>1)for(let e=0;e<g.E;e++){for(const x of grp?grp[e]:[e])on[x]^=1;if(K.trace(g,on).length<n)a.push(e);for(const x of grp?grp[e]:[e])on[x]^=1}return a};
+function lesson(i){cancelAnimationFrame(anim);clearTimeout(slip);editing=puzzle=grp=null;hist=[];msg='';cur=-1;glow=-1;okd=false;les=i;if(i<0||i>=LES.length){les=-1;seen=true;try{localStorage.setItem('kolam-seen','1')}catch{}return go('puz')}
+ const l=LES[i];st={...st,kind:'rect',m:l.n,n:l.n,sym:''};g=build(st);for(let t=0;t<4000;t++){on=K.randomSingle(g);const f=[];for(let q=1;q<l.k;q++){const e=Math.random()*g.E|0;on[e]^=1;f.push(e)}const L=K.trace(g,on),m=Math.min(...L.map(x=>x.length));if(L.length===l.k&&m>=(l.k===2?12:8)){if(l.g)glow=f[0];break}}
+ col=null;if(!l.g)slip=setTimeout(()=>{if(les===i&&!okd&&!hist.length){glow=meets()[0];show()}},9000);show()}
+let freeSt=null;function go(t){tab=t;glow=-1;try{localStorage.setItem('kolam-tab',t)}catch{}if(t==='puz')setPuzzle($('pmode').value||'easy');else{puzzle=grp=null;msg='';hist=[];if(freeSt){st=freeSt.st;g=build(st);on=freeSt.on.slice();col=null;show()}else if(restore()){col=null;show()}else{st={kind:'rect',m:7,n:7,sym:'quarter',own:st.own||''};make();col=null;play()}}}
+function show(){if(editing)return showEdit();const L=K.trace(g,on),white=puzzle&&puzzle.mode==='white';col=colours(g,L,col);paint($('board'),g,on,white?new Uint8Array(g.N*4):col,true);const k=L.length;
+ $('say').textContent=k===1?'One line':k+' lines';let t=msg;const M=les>=0?'les':puzzle?'puz':'free';if(M==='free')freeSt={st:{...st},on:on.slice()};
+ if(les>=0){const l=LES[les];if(k===1&&hist.length)okd=true;t=okd?l.done:hist.length&&k>=l.k?(k>l.k?'That split a line in two, which happens where a line meets itself. Touch it again to undo it.':l.say):les===2&&k===2?'Good. One more.':l.say;$('ld').innerHTML=LES.map((_,i)=>`<i class="${i<=les?'on':''}"></i>`).join('');$('ln').disabled=!okd;$('ln').textContent=les===LES.length-1?'Play':'Next'}
+ if(!t&&puzzle){const p=puzzle,best=p.best;t=k===1?(p.taps<=best?`Solved in ${p.taps}, and nobody can do it in fewer.`:`Solved in ${p.taps}. It can be done in ${best}, if you’d like to start over.`):{easy:`Level ${p.level}. Touch where two colours meet, until there is one line.`,white:`Level ${p.level}. The same, but you have to see for yourself which strands belong together.`,four:`Level ${p.level}. Every touch changes ${p.each} spots at once.`,day:`Today’s puzzle, the same for everyone. Every touch changes 4 spots at once.`}[p.mode]+` It can be done in ${best}${p.taps?`, and you’ve used ${p.taps}`:''}.`;
+  if(k===1&&!p.done&&p.taps){p.done=true;if(p.mode==='day')won.day=p.day;else if(p.level>won[p.mode])won[p.mode]=p.level;try{localStorage.setItem('kolam-won',JSON.stringify(won))}catch{}}}
+ $('note').textContent=t||words();$('undo').disabled=!hist.length;
+ $('rl').textContent=st.kind==='rect'?`${st.m} rows`:`Size ${st.m}`;$('cl').textContent=`${st.n} columns`;$('cs').style.display=st.kind==='rect'?'':'none';$('rs').style.display=st.kind==='own'?'none':'';$('edit').hidden=st.kind!=='own';$('edit').textContent='Change dots';
+ $('kind').value=st.kind;$('sym').value=st.sym;if(puzzle)$('pmode').value=puzzle.mode;$('les').hidden=M!=='les';$('main').hidden=M==='les';const P_=M==='puz';$('new').hidden=$('play').hidden=$('fr').hidden=P_;$('pz').hidden=!P_;$('again').hidden=!P_||!hist.length;$('skip').hidden=!P_||k>1||puzzle.mode==='day';$('hint').hidden=!P_||k===1;$('tz').setAttribute('aria-pressed',P_);$('tf').setAttribute('aria-pressed',!P_);
+ if(document.activeElement!==$('code'))$('code').value=encode();facts();
+ if(glow>=0&&!okd){const[x,y]=mid(glow);$('board').insertAdjacentHTML('beforeend',`<g class="gw"><circle cx="${x}" cy="${y}" r=".24" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-width=".055"/></g>`)}
+ if(cur>=0&&document.activeElement===$('board')){const[x,y]=mid(cur);$('board').insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r=".2" fill="none" stroke="#ffc72e" stroke-width=".05"/>`)}
+ if(M==='free')try{localStorage.setItem('kolam2',JSON.stringify(state()))}catch{}}
+// ---- codes: a letter for the shape, its size, then the gaps five at a time
+const B32='0123456789abcdefghijklmnopqrstuv',pack=b=>b.replace(/[01]{1,5}/g,x=>B32[parseInt(x.padEnd(5,'0'),2)]),unpack=(s,n)=>[...s].map(c=>{const i=B32.indexOf(c);if(i<0)throw 0;return i.toString(2).padStart(5,'0')}).join('').slice(0,n);
+const LET={rect:'r',diamond:'d',cross:'c',steps:'s',ring:'o',own:'x'};
+const encode=()=>LET[st.kind]+(st.kind==='rect'?st.m+'x'+st.n:st.kind==='own'?pack(st.own):st.m)+'-'+pack([...on].join(''));
+function decode(c){const m=/^([rdcsox])([0-9a-v]+?)(?:x(\d+))?-([0-9a-v]+)$/.exec(c.trim().toLowerCase().replace(/^.*#/,''));if(!m)throw 0;const kind=Object.keys(LET).find(k=>LET[k]===m[1]);const s={kind,m:7,n:7,sym:'',own:''};
+ if(kind==='own'){s.own=unpack(m[2],81);if(s.own.length!==81)throw 0}else{s.m=+m[2];s.n=m[3]?+m[3]:s.m;const[l,h]=LIM[kind];if(!(s.m>=l&&s.m<=h&&s.n>=l&&s.n<=h)||kind==='rect'&&!m[3])throw 0}
+ const G=build(s),b=unpack(m[4],G.E);if(b.length!==G.E||!K.connected(G)||m[4].length!==Math.ceil(G.E/5))throw 0;return{s,G,b}}
+function load(c){const{s,G,b}=decode(c);cancelAnimationFrame(anim);editing=puzzle=grp=null;hist=[];msg='';cur=-1;st=s;g=G;on=Uint8Array.from(b,Number);col=null}
+// ---- choosing your own dots
+const FIRST='000000000000000000001000100011101110011111110001111100000111000000010000000000000';
+function showEdit(){const s=$('board'),n=editing.filter(x=>x).length;s.setAttribute('viewBox','-.62 -.62 9.24 9.24');s.innerHTML=editing.map((v,i)=>`<circle cx="${i%OW}" cy="${i/OW|0}" r="${v?.2:.07}" fill="${v?'#ffc72e':'#fff'}" opacity="${v?1:.6}"/>`).join('');$('say').textContent=n+' dots';$('note').textContent=msg||'Tap to add or remove dots, then make a single line. Every dot needs a neighbour beside, above or below it.';$('edit').hidden=false;$('edit').textContent='Use these dots';$('undo').disabled=true;$('kind').value='own';$('rs').style.display=$('cs').style.display='none'}
+function useDots(){const own=editing.map(v=>v?1:0).join(''),n=editing.filter(x=>x).length;if(n<2){msg='Choose at least two dots.';return showEdit()}if(!K.connected(K.grid(ownDots(own)))){msg='Some dots are cut off from the rest. Join them up, side by side.';return showEdit()}st.own=own;st.kind='own';editing=null;msg='';make();col=null;play()}
+const state=()=>({...st,on:[...on].join('')});
+$('edit').onclick=()=>{if(editing)useDots();else{cancelAnimationFrame(anim);puzzle=grp=null;msg='';editing=[...(st.own||FIRST)].map(Number);showEdit()}};
+// ---- making kolams
+function symmetric(G,maps){const o=K.orbits(G,maps);const t0=performance.now();while(performance.now()-t0<1500){const a=new Uint8Array(G.E);for(const q of o)if(Math.random()<.6)for(const e of q)a[e]=1;let k=K.trace(G,a).length;
+ for(let i=0;i<o.length*14&&k>1;i++){const q=o[Math.random()*o.length|0];for(const e of q)a[e]^=1;const j=K.trace(G,a).length;if(j<=k)k=j;else for(const e of q)a[e]^=1}if(k===1)return a}return null}
+function make(){cancelAnimationFrame(anim);puzzle=grp=null;hist=[];msg='';cur=-1;g=build(st);let a=null;
+ if(st.sym==='tree')a=K.randomTree(g);else if(st.sym){const even=st.kind==='rect'&&st.m%2===0&&st.n%2===0;
+  if(st.sym==='quarter'&&st.kind==='rect'&&st.m!==st.n)msg='A quarter turn needs a square, so here is a pattern without symmetry.';
+  else if(st.sym!=='mirror'&&even)msg=`No single line on a ${name()} looks the same after a ${st.sym} turn. Try odd numbers. Here is one without symmetry.`;
+  else{try{a=symmetric(g,[K.SYM[st.sym]])}catch{msg='These dots do not have that symmetry themselves, so here is a pattern without it.'}if(!a&&!msg)msg='I found no single line with that symmetry on these dots, so this one has none.'}}
+ on=a||K.randomSingle(g)}
+// ---- puzzles
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const FOUR=[['rect',3,1],['rect',5,1],['diamond',3,3],['rect',5,2],['diamond',4,3],['rect',5,3],['diamond',4,4],['rect',5,4],['diamond',4,5],['rect',5,5],['rect',5,6]];
+function turning(kind,n,want,rnd){const G=K.grid(K.shape(kind,n,n)),o=K.orbits(G,[K.SYM.quarter]),N=2**o.length,D=new Int8Array(N).fill(-1),of=x=>{const a=new Uint8Array(G.E);o.forEach((q,i)=>{if(x>>i&1)for(const e of q)a[e]=1});return a};let q=[];
+ for(let x=0;x<N;x++)if(K.trace(G,of(x)).length===1){D[x]=0;q.push(x)}for(let d=0;q.length;d++){const z=[];for(const x of q)for(let i=0;i<o.length;i++){const y=x^1<<i;if(D[y]<0){D[y]=d+1;z.push(y)}}q=z}
+ const c=[];D.forEach((d,x)=>{if(d===want)c.push(x)});return{G,o,a:of(c[rnd()*c.length|0])}}
+function setPuzzle(mode,level){glow=-1;tab='puz';cancelAnimationFrame(anim);editing=null;msg='';hist=[];cur=-1;grp=null;let best,each=1,day='';level=level||Math.max(1,(won[mode]||0)+1);
+ if(mode==='four'||mode==='day'){let f=FOUR[Math.min(level,FOUR.length)-1],rnd=Math.random;if(mode==='day'){const d=new Date;day=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();rnd=seeded(day);f=[['rect',5,4],['diamond',4,4],['rect',5,5],['diamond',4,5]][rnd()*4|0]}
+  const p=turning(...f,rnd);g=p.G;on=p.a;grp=[];p.o.forEach(q=>q.forEach(e=>grp[e]=q));best=f[2];each=4;st={...st,kind:f[0],m:f[1],n:f[1],sym:''}}
+ else{const n=Math.min(3+(level/3|0),8),want=Math.min(2+level,n*n-1,12);st={...st,kind:'rect',m:n,n,sym:''};g=build(st);on=K.randomSingle(g);let k=1,i=0;while(k<want&&i++<6000){const e=Math.random()*g.E|0;on[e]^=1;const j=K.trace(g,on).length;if(j<k&&Math.random()<.85)on[e]^=1;else k=j}best=k-1}
+ puzzle={mode,level,best,each,day,taps:0,start:on.slice()};col=null;show()}
+$('pmode').onchange=e=>setPuzzle(e.target.value);$('tz').onclick=()=>puzzle||go('puz');$('tf').onclick=()=>puzzle&&go('free');$('hint').onclick=()=>{const m=meets();if(m.length){glow=m[Math.random()*m.length|0];msg='Try the glowing spot. Two lines meet there.';show()}else{msg='Nothing gets better in one touch from here. Undo one or two.';show()}};$('ln').onclick=()=>lesson(les+1);$('lk').onclick=()=>lesson(-1);$('ag').onclick=()=>{lesson(0);scrollTo({top:0,behavior:calm?'auto':'smooth'})};$('again').onclick=()=>{on=puzzle.start.slice();puzzle.taps=0;puzzle.done=false;hist=[];show()};$('skip').onclick=()=>setPuzzle(puzzle.mode,puzzle.level+1);
+const flip=e=>{for(const x of grp?grp[e]:[e])on[x]^=1};
+function tap(e){if(okd&&les>=0)return;if(les>=0&&LES[les].g&&e!==glow)return;cancelAnimationFrame(anim);glow=-1;msg='';hist.push(e);flip(e);if(puzzle)puzzle.taps++;show()}
+function play(){cancelAnimationFrame(anim);show();if(calm||editing)return;const P=[...$('board').querySelectorAll('path')],len=P.map(p=>p.getTotalLength()),tot=len.reduce((a,b)=>a+b),ms=Math.min(9000,1400+tot*38);
+ const tip=document.createElementNS(NS,'circle');tip.setAttribute('r','.13');tip.setAttribute('fill','#ffc72e');$('board').append(tip);
+ const ghost=P.map(p=>{const c=p.cloneNode();c.setAttribute('opacity','.2');p.before(c);return c});P.forEach((p,i)=>{p.style.strokeDasharray=len[i]+' '+len[i];p.style.strokeDashoffset=len[i]});
+ let t0;const f=t=>{t0??=t;let d=Math.min(1,(t-t0)/ms)*tot;const done=d>=tot;for(let i=0;i<P.length;i++){const x=Math.min(Math.max(d,0),len[i]);P[i].style.strokeDashoffset=len[i]-x;if(d>=0&&(d<=len[i]||i===P.length-1)){const q=P[i].getPointAtLength(x);tip.setAttribute('cx',q.x);tip.setAttribute('cy',q.y)}d-=len[i]}
+  if(done)show();else anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+// ---- controls
+$('board').addEventListener('click',ev=>{const m=$('board').getScreenCTM().inverse(),p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m);if(editing){const c=Math.round(p.x),r=Math.round(p.y);if(c>=0&&c<OW&&r>=0&&r<OW){editing[r*OW+c]^=1;msg='';showEdit()}return}let b=-1,bd=.36;g.gaps.forEach((_,e)=>{const[x,y]=mid(e),d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;b=e}});if(b>=0){cur=-1;tap(b)}});
+$('board').addEventListener('keydown',ev=>{if(editing)return;const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key];if(d){ev.preventDefault();if(cur<0){cur=0;return show()}const[x,y]=mid(cur);let b=-1,bs=9;g.gaps.forEach((_,e)=>{const[u,v]=mid(e),f=(u-x)*d[0]+(v-y)*d[1],s=Math.abs((u-x)*d[1])+Math.abs((v-y)*d[0]);if(f>.1&&f+s*1.2<bs){bs=f+s*1.2;b=e}});if(b>=0)cur=b;show()}else if((ev.key==='Enter'||ev.key===' ')&&cur>=0){ev.preventDefault();tap(cur)}});
+$('new').onclick=()=>{if(editing)return useDots();make();col=null;play()};$('play').onclick=play;
+$('undo').onclick=()=>{cancelAnimationFrame(anim);glow=-1;msg='';flip(hist.pop());if(puzzle)puzzle.taps--;show()};
+const re=()=>{make();col=null;show()};
+for(const[id,k,v]of[['r-','m',-1],['r+','m',1],['c-','n',-1],['c+','n',1]])$(id).onclick=()=>{const[l,h]=LIM[st.kind];st[k]=Math.max(l,Math.min(h,st[k]+v));if(st.kind!=='rect')st.n=st.m;re()};
+$('kind').onchange=e=>{editing=null;const k=e.target.value;if(k==='own'&&!st.own){puzzle=grp=null;editing=[...FIRST].map(Number);msg='';return showEdit()}st.kind=k;st.m=st.n={rect:7,diamond:4,cross:3,steps:5,ring:3,own:7}[k];re()};
+$('copy').onclick=async()=>{const c=encode();try{await navigator.clipboard.writeText(c);$('cmsg').textContent='Copied.'}catch{$('code').value=c;$('code').focus();$('code').select();$('cmsg').textContent='Press and hold the code to copy it.'}};
+$('open').onclick=()=>{try{load($('code').value);tab='free';$('code').blur();$('cmsg').textContent='Opened.';play()}catch{$('cmsg').textContent='That is not a kolam code. It should look like '+encode().slice(0,12)+'…'}};$('sym').onchange=e=>{st.sym=e.target.value;if(!editing)re()};
+// ---- lower sections
+$('bars').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<div><span>${n} × ${n}</span><i data-n="${n}"></i></div>`).join('');
+function fill(){document.querySelectorAll('#bars i').forEach(b=>{const n=+b.dataset.n,x=2**(2*n*n-2*n)/Number(T[n+'x'+n]);b.textContent='1 in '+nf(x);b.style.width=100*Math.log10(x)/12+'%'})}
+const fig=(id,n,on_)=>{const G=K.grid(K.shape('rect',n,n)),o=on_(G);paint($(id),G,o,colours(G,K.trace(G,o)),false)};
+fig('f1',5,G=>{for(;;){const o=K.randomSingle(G);o[Math.random()*G.E|0]^=1;const L=K.trace(G,o);if(L.length===2&&Math.min(...L.map(l=>l.length))>24)return o}});
+fig('f2',5,G=>symmetric(G,[K.SYM.quarter]));fig('f3',5,G=>symmetric(G,[K.SYM.mirror]));fig('f4',5,G=>K.randomTree(G));
+// ---- save, restore, start
+(async()=>{try{const d=await window.claude?.use?.('downloads');if(!d)return;$('save').hidden=false;$('save').onclick=async()=>{const s=$('board').cloneNode(true);s.setAttribute('xmlns',NS);s.setAttribute('width',1200);const b=s.getAttribute('viewBox').split(' ');s.setAttribute('height',Math.round(1200*b[3]/b[2]));const r=document.createElementNS(NS,'rect');['x','y','width','height'].forEach((k,i)=>r.setAttribute(k,b[i]));r.setAttribute('fill','#a02c1b');s.prepend(r);
+ try{await d.save({filename:'kolam.svg',data:new XMLSerializer().serializeToString(s)})}catch{}}}catch{}})();
+function start(s){let ok=false;try{if(location.hash.length>4){load(location.hash);ok=true}}catch{}if(!ok&&!s?.on){if(!seen)return lesson(0);if(tab==='puz')return go('puz')}
+ if(!ok)ok=restore(s);if(!ok)make();show();if(!ok)play()}
+function restore(s){let ok=false;try{s=s?.on?s:JSON.parse(localStorage.getItem('kolam2')||localStorage.getItem('kolam1'));if(s&&LET[s.kind]){const t={kind:s.kind,m:s.m,n:s.n,sym:s.sym||'',own:s.own||''},[l,h]=LIM[s.kind]||[0,99];if(t.m>=l&&t.m<=h&&t.n<=12){const G=build(t);if(s.on.length===G.E&&K.connected(G)){g=G;on=Uint8Array.from(s.on,Number);st=t;ok=true}}}}catch{}return ok}
+window.__k={get on(){return on},get g(){return g},get les(){return les},get puzzle(){return puzzle},K,meets};
+addEventListener('hashchange',()=>{try{load(location.hash);play()}catch{}});
+// ---- the game: 3 x 3 dots, 12 gaps, every position solved (0 turn, 1 cross, 2 undecided)
+const Q=K.grid(K.shape('rect',3,3)),P3=Array.from({length:13},(_,i)=>3**i);let gv,turn,you,LO,HI,busy=0,gs=-1,gl=-1;
+function solve(){if(LO)return;const T_=P3[12];LO=new Uint8Array(T_);HI=new Uint8Array(T_);const d=new Uint8Array(12);for(let s=0;s<T_;s++){let t=s,un=0;for(let i=0;i<12;i++){d[i]=t%3;t=t/3|0;if(d[i]===2)un++}if(!un){LO[s]=HI[s]=K.trace(Q,d).length;continue}let lo=99,hi=0;for(let i=0;i<12;i++)if(d[i]===2)for(let z=1;z<3;z++){const w=s-z*P3[i];if(HI[w]<lo)lo=HI[w];if(LO[w]>hi)hi=LO[w]}LO[s]=lo;HI[s]=hi}}
+const idx=()=>gv.reduce((a,x,i)=>a+x*P3[i],0);
+function gpaint(){const o=gv.map(x=>x===1?1:0),un=gv.map(x=>x===2);G_=Q;let h='';const end_=!un.includes(true),L=K.trace(Q,o),c=end_?colours(Q,L):null;
+ if(end_)h=L.map(l=>`<path d="${pathOf(Q,o,l)}" fill="none" stroke="${COL[c[l[0]]]}" stroke-width=".085"/>`).join('');
+ else for(let a=0;a<36;a++){const A=Q.side[a>>2][a&3],B=Q.side[a>>2][((a&3)+1)%4],f=(A>=0&&un[A])||(B>=0&&un[B]);h+=`<path d="${pathOf(Q,o,[a]).slice(0,-1)}" fill="none" stroke="#fff" stroke-width="${f?.04:.085}" opacity="${f?.38:1}"/>`}
+ h+=Q.dots.map(d=>`<circle cx="${d[1]}" cy="${d[0]}" r=".075" fill="#ffc72e"/>`).join('');
+ h+=Q.gaps.map(([a,b],e)=>{const x=(Q.dots[a][1]+Q.dots[b][1])/2,y=(Q.dots[a][0]+Q.dots[b][0])/2;return un[e]?`<g class="gg" data-e="${e}" tabindex="0" role="button" aria-label="Undecided gap ${e+1}"><circle cx="${x}" cy="${y}" r=".3" fill="transparent"/><circle cx="${x}" cy="${y}" r="${e===gs?.19:.13}" fill="${e===gs?"#ffc72e":"#a02c1b"}" stroke="${e===gs?"#fff":"#ffc72e"}" stroke-width=".05"/></g>`:e===gl?`<circle cx="${x}" cy="${y}" r=".22" fill="none" stroke="#ffc72e" stroke-width=".035"/>`:''}).join('');
+ $('gb').setAttribute('viewBox','-.62 -.62 3.24 3.24');$('gb').innerHTML=h;
+ const left=un.filter(x=>x).length,two=$('glev').value==='two';if(end_){const k=L.length,w=k===3?'a draw':k<3?'a win for few':'a win for many';$('gsay').textContent=`${k===1?'One line':k+' lines'}: ${two||k===3?w:(k<3)===(you==='few')?'you win':'you lose'}.`}
+ else $('gsay').textContent=gs>=0?'Now choose: cross, or turn back?':(two?(turn==='few'?'Few to move':'Many to move'):turn===you?'Your move':'Thinking…')+(two||turn===you?(left===12?'. Touch any yellow ring.':`. ${left} ring${left>1?'s':''} left.`):'');$('gx').disabled=$('gt').disabled=gs<0||!left;const f=you==='few';$('goal').textContent=two?'Take turns. Touch a ring and decide: do the lines cross there, or turn back? When every ring is settled, count the lines. Few wins with one or two, Many wins with four or more, and three is a draw.':`Take turns with the computer. Touch a ring and decide: do the lines cross there, or turn back? When every ring is settled, count the lines. You win if there are ${f?'few: one or two':'many: four or more'}. Three is a draw.`}
+function gmove(e,z){gv[e]=z;gl=e;gs=-1;turn=turn==='few'?'many':'few';gpaint();if(gv.includes(2)&&$('glev').value!=='two'&&turn!==you){busy=setTimeout(()=>{solve();const s=idx(),c=[];for(let i=0;i<12;i++)if(gv[i]===2)for(let z=0;z<2;z++){const w=s-(2-z)*P3[i];c.push([turn==='few'?HI[w]:-LO[w],i,z])}
+  const m=Math.min(...c.map(x=>x[0])),good=$('glev').value==='easy'&&Math.random()<.45?c:c.filter(x=>x[0]===m),q=good[Math.random()*good.length|0];busy=0;gmove(q[1],q[2])},calm?50:650)}}
+function gstart(){clearTimeout(busy);busy=0;gv=Array(12).fill(2);gl=gs=-1;you=$('gside').value;turn=you;gpaint()}
+const gtap=t=>{const e=t.closest?.('[data-e]');if(!e||busy||($('glev').value!=='two'&&turn!==you))return;gs=gs===+e.dataset.e?-1:+e.dataset.e;gpaint()};
+$('gb').addEventListener('click',e=>gtap(e.target));$('gb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gtap(e.target)}});
+for(const[i,z]of[['gx',1],['gt',0]])$(i).onclick=()=>{if(gs>=0&&!busy)gmove(gs,z)};
+$('gnew').onclick=$('gside').onchange=$('glev').onchange=gstart;gstart();
+window.claude?.hot?.snapshot(()=>state());
+fetch('counts.json').then(r=>r.json()).then(j=>{T=j;fill()}).catch(()=>{}).finally(()=>{if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data)});
+}
+</script></body></html>

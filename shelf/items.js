@@ -1,0 +1,22 @@
+// The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line.
+const TIDIED='Thursday 24 December 2026, half past four';
+const SHELF=[
+['For two quiet minutes',[
+{t:'Lamps on the River',i:'river',u:'lamps-on-the-river/',d:'Touch the water and a lamp floats away. After a while it becomes a star.'},
+{t:'Eight Watches',i:'watches',u:'eight-watches/',d:'A clock that plays the raga of the hour. Good to leave running.'},
+{t:'Birds of the Indoors',i:'birds',u:'birds-of-the-indoors/',d:'Twelve birds that make the noises in your house. Sound on.'},
+{t:'Sky tonight',i:'sky',u:'sky-tonight/',d:'What is up there now, and where to look for it.'}]],
+['For ten minutes',[
+{t:'The Ladder',i:'ladder',u:'the-ladder/',d:'A story to read aloud, about a star, a nail, and some beans.'},
+{t:'There Was a Heron',i:'heron',u:'there-was-a-heron/',d:'Eight Tamil love poems, two thousand years old. Touch any word.'},
+{t:'One line, every morning',i:'essay',u:'one-line-every-morning/',d:'An essay about kolams, and about counting the wrong thing.'},
+{t:'Forty-nine Dots',i:'dots',u:'films/forty-nine-dots.mp4',d:'A film, two minutes. One line goes round every dot, and becomes the tune.'}]],
+['To play',[
+{t:'Banyan Halt',i:'town',u:'banyan-halt/',d:'A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night.'},
+{t:'Answer Back',i:'answer',u:'answer-back/',d:'A board game for two, or for you and the computer. Four touches and you know it.'},
+{t:'One-line kolam',i:'kolam',u:'one-line-kolam/',d:'Join the loops until there is one line. It shows you how, then gets harder.'},
+{t:'Two dozen clues',i:'cross',u:'two-dozen-clues/',d:'A cryptic crossword. New to them? The first three we solve together.'}]],
+['For an evening',[
+{t:'The Wrong Line',i:'wrong',u:'the-wrong-line/',d:'A story in five chapters. Allow about forty-five minutes.'},
+{t:'As Given in the Tables',i:'tide',u:'films/as-given-in-the-tables.mp4',d:'A film, under five minutes. Watch it only after The Wrong Line.'},
+{t:'Do not open until Christmas',gift:1,u:'practice-book/do-not-open-until-christmas.pdf',d:'A book to print and draw in. A flat surface and a pencil are all you need.'}]]];
