@@ -32,7 +32,7 @@ const ISLES=[
 {id:'aurora',name:'The Aurora Islands',label:'Aurora Is.',at:[-52.63,-47.82],seen:'Reported in 1762, and measured in 1794.',years:'On the map from 1762 until about 1870',
  look:'tents',how:'slide',sky:'#dfe3ee',tint:'#e6e2cf',
  here:'Nothing here. But they were measured.',
- tale:['The ship Aurora saw islands here in 1762. In 1794 Spain sent a survey ship to do the thing properly. For a week she measured them: three islands, and one was like a tent.',
+ tale:['The ship Aurora saw islands here in 1762. In 1794 a Spanish survey ship went to do the thing properly. For a week she measured them: three islands, and one was like a tent.',
  'In 1820 James Weddell sailed along the same line in clear weather, with a man at the top of the mast. There was only sea.',
  'Nobody had lied. There are some real rocks a long way to the east, and the surveyors knew what they’d been sent to find. It has a name: expectant attention. People see what they’re expecting to see.'],
  from:[['Rupert Gould, The Auroras and other doubtful islands, 1928','https://jot101.com/2014/06/the-auroras-and-other-doubtful-islands/'],['Phantom island, Wikipedia','https://en.wikipedia.org/wiki/Phantom_island']]},
