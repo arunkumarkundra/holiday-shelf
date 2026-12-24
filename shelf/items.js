@@ -1,5 +1,5 @@
 // The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line.
-const TIDIED='Thursday 24 December 2026, half past four';
+const TIDIED='Thursday 24 December 2026, a quarter past five';
 const SHELF=[
 ['For two quiet minutes',[
 {t:'Lamps on the River',i:'river',u:'lamps-on-the-river/',d:'Touch the water and a lamp floats away. After a while it becomes a star.'},

@@ -1,0 +1,4 @@
+// A long life with many threads: does every wish come true, and does the shy pair get there?
+const T=require('../../banyan-halt/sim.js');let s=T.start(11),g=0,B=[],ids=Object.keys(T.P);const run=(to,f)=>{T.whisper(s,to,f);let n=0,o=[];while(s.r.stage<3&&n++<4000)for(const e of T.step(s))if(['board','end','say'].includes(e.k))o.push(e);return o};
+for(let d=0;d<120;d++){const K=[['wish'],['like','anil','devika'],['like','shetty','ibrahim'],['gold','bose']][d%4===0||d>40?0:d%4],to=['raju','murugan','joseph','philomena'][d%4];const o=run(to,{k:K[0],w:K[1]||null,q:K[2]||null});if(K[1]==='anil'&&s.ad<=3&&o.length>2)console.log(o.map(e=>e.lines?'BOARD '+e.lines.slice(1).join(' / '):e.line+(e.re?' | '+e.re:'')).join('\n   '));}
+console.log('wishes',s.wishes.length,'true',Object.keys(s.tr).length,'waiting',(s.hope||[]).map(x=>x[0]),'ad',s.ad);

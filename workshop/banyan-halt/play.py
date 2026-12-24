@@ -3,7 +3,7 @@ import cv2,numpy as np,sys
 with sync_playwright() as p:
     b=p.chromium.launch()
     for nm,w,h,days in(('phone',390,780,2),('desk',1200,860,1)):
-        cx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2 if nm=='phone' else 1,has_touch=nm=='phone',is_mobile=nm=='phone'); g=cx.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e))); g.goto('http://localhost:8140/banyan-halt/index.html'); g.wait_for_timeout(1200); I=[]
+        cx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2 if nm=='phone' else 1,has_touch=nm=='phone',is_mobile=nm=='phone'); g=cx.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e))); g.goto('http://localhost:8150/banyan-halt/index.html'); g.wait_for_timeout(1200); I=[]
         def sh(): g.screenshot(path='/tmp/t.png'); I.append(cv2.resize(cv2.imread('/tmp/t.png'),(w,h),interpolation=cv2.INTER_AREA))
         sh(); n=0
         for d in range(days):
