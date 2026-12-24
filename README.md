@@ -42,6 +42,12 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 | [Forty-nine Dots](films/forty-nine-dots.mp4) | A film. One line goes round every dot, and becomes the tune. |
 | [As Given in the Tables](films/as-given-in-the-tables.mp4) | A film. Better after The Wrong Line. |
 
+## For a year
+
+| | |
+|---|---|
+| [Once Round](once-round/) | An almanac for 2027. Please don’t open it before New Year’s Day. |
+
 ## Running it
 
 Every page is plain HTML, with nothing to build or install. A few of them load data files, so serve the folder:

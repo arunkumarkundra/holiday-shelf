@@ -1,5 +1,5 @@
-// The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line.
-const TIDIED='Thursday 24 December 2026, night';
+// The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line. gift = a parcel; the day it opens is in index.html.
+const TIDIED='Friday 25 December 2026, early';
 const SHELF=[
 ['If you only open one',[
 {t:'Oh, My Hand',i:'hand',u:'oh-my-hand/',d:'A thank-you note, five thousand years long. Scroll slowly.'}]],
@@ -21,7 +21,9 @@ const SHELF=[
 {t:'Answer Back',i:'answer',u:'answer-back/',d:'A board game for two, or for you and the computer. Four touches and you know it.'},
 {t:'One-line kolam',i:'kolam',u:'one-line-kolam/',d:'Join the loops until there is one line. It shows you how, then gets harder.'},
 {t:'Two dozen clues',i:'cross',u:'two-dozen-clues/',d:'A cryptic crossword. New to them? The first three we solve together.'}]],
-['For an night',[
+['For an evening',[
 {t:'The Wrong Line',i:'wrong',u:'the-wrong-line/',d:'A story in five chapters. Allow about forty-five minutes.'},
 {t:'As Given in the Tables',i:'tide',u:'films/as-given-in-the-tables.mp4',d:'A film, under five minutes. Watch it only after The Wrong Line.'},
-{t:'Do not open until Christmas',gift:1,u:'practice-book/do-not-open-until-christmas.pdf',d:'A book to print and draw in. A flat surface and a pencil are all you need.'}]]];
+{t:'Do not open until Christmas',gift:1,u:'practice-book/do-not-open-until-christmas.pdf',d:'A book to print and draw in. A flat surface and a pencil are all you need.'}]],
+['For a year',[
+{t:'Once Round',i:'once',gift:2,u:'once-round/',d:'An almanac for 2027. It takes a few seconds a day, all year.'}]]];

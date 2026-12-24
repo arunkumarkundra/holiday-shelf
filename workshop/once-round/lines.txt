@@ -1,0 +1,513 @@
+# The words of Once Round. One small season of five days at a time: its name, four days, and on the fifth day the letter.
+# build.py checks this file and makes once-round/lines.js. A line that depends on the weekday carries it in brackets, and the build checks it.
+
+* The wrong year
+- You will write the wrong year on something today. Everybody does. It’s how the new one gets broken in.
+- Somebody near you has made a resolution about biscuits. Don’t say anything.
+- The sun is as near today as it gets all year: 147 million kilometres. In July it will be five million further off. Nobody ever mentions it.
+- [Mon] The first Monday. It’s only a Monday, but it’s had a run-up.
+= A letter is posted today, in a red box at the end of a road. The stamp is on crooked.
+
+* Things that won’t go back in the box
+- The decorations won’t go back in the box that they came out of. They fitted all last year.
+- The moon is up all day today, beside the sun, and nobody will see it. This is what’s meant by a new one.
+- There’s a jar in the kitchen that nobody can open. Several people have loosened it.
+- You own a charger for something that you no longer own.
+= The letter is at the bottom of the box, under eleven bills and a birthday card.
+
+* The tap
+- A tap is dripping. You couldn’t hear it until I said so. I’m sorry.
+- Since New Year’s Day you’ve come thirty million kilometres round the sun, and you weren’t sick once.
+- By now everybody who said that they’d go running has been.
+- The smallest job on the list is also the oldest.
+= The postman is new. He puts the letter in the wrong bag, and thinks that it went rather well.
+
+* Half a moon, called a quarter
+- Half of the moon is lit tonight, and it’s called a quarter. It’s a quarter of the way round. They might have said.
+- The marker in the book beside your bed is at page 31. It’s been a busy time.
+- One word you have only ever seen written down. Some day you’ll say it, to somebody who knows.
+- No cat has been told about the new year.
+= The letter comes to a town with the right name, in the wrong country.
+
+* A hundred other moons
+- Upstairs they’re moving the furniture again. If you have no upstairs, don’t think about it.
+- Tonight’s full moon is the nearest of the year. It won’t look any bigger. Say that it does, and people will agree with you.
+- The bright one near the moon tonight is Jupiter. It has about a hundred moons of its own, and doesn’t mention it.
+- A sock has gone. There was a time when you’d have looked for it.
+= The number on the house is right. The family there has three dogs, and has never heard of you. They put the letter on the fridge.
+
+* Under the pineapple
+- The plant on the windowsill has leaned over to look out. Turn it round and it will start again. It isn’t in a hurry.
+- The toothpaste has been finished for three days, and there’s still some left.
+- Some people can fold a fitted sheet. They look just like anybody else.
+- On the stairs today you’ll think of exactly what you should have said. It’s only been nine years.
+= The letter is still on the fridge, under a magnet shaped like a pineapple. One of the dogs is interested.
+
+* Eggs, string, eggs
+- That’s January. It’s the only month that everybody agrees was long.
+- February. It’s small, but it’s the right size for its age.
+- The pen that works is never with the other pens.
+- Low in the west after sunset, if there’s nothing in the way, you can see Mercury this week. Plenty of people go a whole life without it, and they’re quite all right.
+= Somebody turns the letter over and writes a shopping list on the back. Eggs, string, eggs.
+
+* The ring
+- You know more first lines of songs than second ones.
+- Over the South Atlantic today the moon goes in front of the sun, and turns out to be a little too small. For a few minutes there’s a ring.
+- Somebody is going to tell you a dream. To them it won’t seem long.
+- An umbrella has been left on a bus. It’s always the same umbrella. It likes to get about.
+= The list is taken to the shop, and left there on a shelf, between two kinds of rice.
+
+* Somebody should have had a letter
+- Jupiter comes up as the sun goes down, and stays all night. With ordinary binoculars you can see four of its moons. It took everybody until 1610.
+- People who press the button twice don’t arrive any sooner. But they’ve done something about it.
+- Today is somebody’s first day. They’re standing in a corridor, wondering where people put their coats.
+- One drawer has to be lifted a little as you pull. Nobody told you this. You couldn’t explain it to a visitor.
+= The boy who fills the shelves finds the letter. It’s the fourteenth of February, and he thinks that somebody ought to have had it. He doesn’t open it.
+
+* Twice, slowly
+- Some of the things in your bag have been there so long that they have rights.
+- One mirror in the house is kinder than the others. You know which.
+- In the back of a car, a child has noticed that the moon is coming too.
+- You have six boxes and eleven lids. None of the eleven is for any of the six.
+= He takes the letter to a policeman. The policeman reads the address aloud, twice, slowly, in case it has anything to add.
+
+* The tray marked Monday
+- Tonight the full moon goes through the edge of the earth’s shadow. If you think that you can see a difference, you’re very kind.
+- The jar has been held under the hot tap. It has been tapped with a spoon. It’s now a warm jar.
+- ‘One last thing,’ somebody says, and it isn’t.
+- You have a key that doesn’t open anything. You’ll keep it, in case something comes.
+= The letter is put in a tray. The tray is marked Monday.
+
+* Monday
+- The orange one, up nearly all night, is Mars. It’s only a hundred million kilometres away. It won’t be so near again until 2029.
+- Nobody has ever sat on the chair in the bedroom. It’s for clothes that are neither one thing nor the other.
+- In a shop today they’ll play a song that you couldn’t stand when you were young. You’ll know all the words, and you’ll be moved.
+- February has gone. It always leaves early, and nobody’s offended.
+= [Mon] It’s Monday. The tray is full of Mondays. The letter is near the bottom.
+
+* What I can’t know
+- I’m writing this at Christmas, before any of it has happened. By now you know a great deal that I don’t.
+- The fridge makes one of its noises only when there’s nobody else at home.
+- If you’re up before the sun tomorrow, the thin moon will be near Venus. If you aren’t, they’ll manage.
+- The recipe says ten minutes for the onions. The recipe has never met an onion.
+= A clerk takes out the letter, and says that she knows that street. She doesn’t. It’s another one. She sends the letter by sea.
+
+* Four thousand onions
+- You’ll tell people that you haven’t got a favourite cup. Then somebody else will use it.
+- No moon tonight. The stars have the place to themselves, as when the parents are out.
+- The instructions have been put somewhere safe. They’re very safe there.
+- At this moment somebody is explaining how to get to your house, and getting it nearly right.
+= The letter is on a ship, in a sack, in the dark. On top of it are four thousand onions.
+
+* In the middle of the sea
+- You do something while you wait for the kettle that you’ve never told anybody about.
+- A bus has just left. There was a man running, and now there’s a man walking, as if he’d always meant to.
+- In America today is written 3.14, and people who are good at sums are eating pie.
+- Your keys are exactly where you left them. That’s the trouble.
+= The ship has stopped in the middle of the sea. Nobody tells the letters why.
+
+* Level
+- For years you’ve been nodding to somebody. It’s much too late to ask their name.
+- Somebody wrote the words on the back of the shampoo. They had a desk, and a deadline.
+- The bright one by the moon tonight is Jupiter, and the orange one is Mars. The moon is getting round everybody this week.
+- The sun is over the equator today. Day and night are the same length for everybody, more or less. It isn’t often that everybody gets the same.
+= Rain gets into the sack. The ink runs a little. The seven has begun to look like a one.
+
+* Number one
+- The full moon comes up as the sun goes down, and goes down as the sun comes up. They’re hardly ever in the room together.
+- Two floors away a dog has heard a packet being opened.
+- The plant has leaned over again. It doesn’t hold it against you.
+- You’re in the background of a photograph. It’s in a stranger’s house, in a frame.
+= Number one turns out to be a lighthouse.
+
+* Upstairs
+- Upstairs they’ve moved it all back.
+- [Sun] In Europe the clocks go forward. In every house there’s one that nobody can change. It’ll be right again in October.
+- You’ve come into the room, and you can’t remember what for. Go back and fetch it.
+- You had six teaspoons. Nobody has ever thrown away a teaspoon. There are four.
+= The keeper of the lighthouse hasn’t had a letter since his birthday. He puts it on the table, and looks at it.
+
+* A quarter of the way
+- It’s the first of April, so I’ll only say what I can prove. The moon is 27 per cent lit.
+- You’ve come a quarter of the way round the sun. It’s 235 million kilometres, and you did most of it sitting down.
+- In every queue there’s one person who has brought the right form. The others are looking at them.
+- Somebody is teaching a child to tie a shoelace, and finding that they no longer know how.
+= He has looked at the letter for five days. This evening he turns it over. Eggs, string, eggs. He thinks about that.
+
+* In his teeth
+- The tap stopped in the night. You lay there and listened to it.
+- A toothbrush of yours is in a city that you’ll never go back to.
+- Just after sunset there’s a very thin moon. It’s the shape that everybody draws, and you can see now that they draw it too fat.
+- Near the moon this evening there’s a small smudge. It’s the Pleiades, seven stars. Most people can count six. Nobody knows where the other one went.
+= He rows across to post it. He has the letter in his teeth, because he needs both hands.
+
+* Thursdays
+- Somebody has left one biscuit in the tin, so as not to have finished them.
+- On this day in 1961 a man went once round the earth, for the first time. It took him 108 minutes. You’re doing the sun. It takes longer.
+- Somewhere in the terms and conditions is a sentence that its author was proud of.
+- An old friend thought of you just now, and was interrupted.
+= [Thu] The post leaves the island on Thursdays. It’s Thursday. It went an hour ago.
+
+* Eleven hens
+- It’s possible to be very fond of a saucepan.
+- A stranger is holding a door for somebody who’s too far away. Now they’ll have to run.
+- You’re still at page 31. You’ve read it eleven times. It’s very well written.
+- A jigsaw is finished, all but one piece. The piece is perfectly happy. It’s in another house, being a mystery.
+= The letter is waiting for Thursday. So are eleven hens.
+
+* The wrong field
+- Everybody has the same full moon tonight. In the southern half of the world they have it the other way up, and say the same of the northern half.
+- Learn a new word, and you’ll hear it three times in a week. It was there all along, waiting to be recognised.
+- Somebody is using the good plates. Nothing has happened. They just decided.
+- Every so often there’s a smell that’s your old school. You’ve never known what it is. It’s floor polish.
+= On Thursday they all left, in a very small aeroplane. It has come down in the wrong field. Everybody’s all right. One of the hens is sitting on the letter.
+
+* Nothing so far
+- The jar has been taken to a stronger house, and brought back.
+- Something that you’ve walked past every day for years will be noticed by a visitor. ‘What’s that?’ they’ll say.
+- The moon doesn’t come up until the middle of the night. It’s for the bakers.
+- Every office has one good chair. Its movements are watched.
+= The hen is still sitting on the letter. Nothing so far.
+
+* Her place in the book
+- In a great many countries today is a holiday, in honour of work.
+- A man is singing in his car with the windows up. He’s magnificent. The lights have gone red.
+- The remote control is under somebody who says that it isn’t.
+- You have a scar with a story. The story has got better. The scar is the same.
+= The farmer’s daughter takes the letter from under the hen, and uses it to keep her place in a library book.
+
+* I crossed out ‘lovely’
+- I’ve no idea what the weather is like where you are. I wrote ‘lovely’, and then I crossed it out.
+- Before sunrise, low in the east, two planets are almost touching. They’re Venus and Saturn, and they’re more than a thousand million kilometres apart. It’s only where you’re standing.
+- In somebody’s family story you’re the one who dropped the cake.
+- The plant has a new leaf. It came out in the night, and it isn’t going to say anything about it.
+= The library book goes back to the library. So does the letter.
+
+* Due back
+- A man is pushing a door marked pull. He’ll do it again on the way out.
+- At work there’s a mug that belongs to nobody. Its owner left years ago. It has outlasted three managers.
+- You’re walking about with a tune in your head. The person you caught it from doesn’t know that they’ve got rid of it.
+- Somebody has put the milk back empty. They’d say that it wasn’t empty.
+= At the library they stamp the letter. It’s due back on the fifth of June.
+
+* Where birds go
+- The hill near where you grew up has been getting smaller.
+- The star near the moon tonight is Spica. Its light has been on the way for about 250 years. When it set out there were no trains.
+- Every kitchen has a tool for doing one thing to one kind of fruit.
+- You are somebody’s ‘I met this person once’.
+= A man borrows the book. It’s about where birds go. He reads as far as the letter, and no further.
+
+* Page 32
+- You’ve reached page 32. Somebody has come in. You aren’t sure that they were in it before.
+- An ant has found something three times its own size, and is taking it home. It hasn’t measured the door.
+- The longest conversation in the world is two people deciding where to eat.
+- [Mon] For a second, when you wake, you don’t know what day it is. It’s Monday.
+= He’s a man who finishes things. He puts another stamp on the letter, to be sure, and posts it. That one’s crooked too.
+
+* Two stamps
+- At the bottom of the freezer is something wrapped in foil and labelled ‘soup?’.
+- Two strangers are dancing on the pavement, each trying to get out of the other’s way. They’ll never meet again, and they were very good.
+- A tourist is trying out his six words on a waiter. The waiter’s being wonderful.
+- One wheel of the trolley has its own plans.
+= The machine sees two stamps, and takes the letter for a parcel.
+
+* What a letter weighs
+- Some people count the stairs. They don’t talk about it. There are fourteen.
+- The calendar had a picture of otters in May. You had a whole month, and you never really looked.
+- The spider in the corner isn’t lost. You’re in its house.
+- Someone you’ve never met is wearing your old coat, and it suits them.
+= At Parcels they weigh it. It weighs what a letter weighs. They hold a meeting.
+
+* During the meeting
+- Whoever invented the deckchair never said how.
+- There’s a thin moon after sunset, and you can just see the rest of it. That’s light from the earth, which went there and came back. Some of it’s from where you are.
+- A very small child is being introduced to a cow. Neither of them can believe it.
+- You’ve been meaning to ring somebody. They’ve been meaning to ring you. It’s a kind of conversation.
+= During the meeting, somebody puts a cup of coffee down on the letter.
+
+* Like a small planet
+- Upstairs they’re measuring something. You heard the tape go back in.
+- The towel in the bathroom is for guests. No guest has ever dared.
+- Once, in a concert, you clapped in the wrong place. The orchestra remembers you with affection.
+- A bird has been singing the same three notes since five o’clock. It must be going somewhere with this.
+= There’s a brown ring on the letter now. Somebody says that it looks like a small planet. They decide to send it abroad.
+
+* Upside down, through the night
+- ‘This won’t take a minute,’ somebody says, and they’re right. It takes forty.
+- On top of the wardrobe are a suitcase, a smaller suitcase, and some dust from an earlier government.
+- The reddish star close to the moon tonight is Antares. If it were where the sun is, we’d be inside it.
+- Somebody’s waving at you. No. At the person behind you.
+= The letter goes by train, through the night, upside down. It doesn’t know that it’s upside down.
+
+* The end of the line
+- The plant has a flower on it. It must have been thinking about this since January.
+- The longest day, or the shortest, depending on which way up you are. After this it goes the other way.
+- Hundreds of thousands of people are in the air at this moment. One of them has the window seat, and has pulled down the blind.
+- You’re always one peg short of the washing.
+= The train comes to the end of the line. It’s a small town at the bottom of a mountain.
+
+* One bicycle, one mountain
+- Halfway between two Christmases, and nobody has sent a card.
+- The moon comes up late tonight, looking as if somebody had leaned on it.
+- When two people say the same thing at once, there’s a rule about what happens next. Everybody knows the rule. They’re all different.
+- You learned a telephone number by heart when you were small, and it’s still there. It’s years since anybody answered it.
+= The postwoman there has one bicycle and one mountain.
+
+* On top of the year
+- The tap’s back. It sounds rested.
+- One drawer in the house is for batteries that might be all right.
+- At noon today exactly half of the year has gone. You’re on top of it. There’s no view.
+- How is it going? I can’t hear you, but I did wonder.
+= She carries the letter up the mountain. There’s nobody of that name at the top. There’s nobody at the top.
+
+* Not at the top
+- Today we’re as far from the sun as we ever get, 152 million kilometres. It’s nobody’s fault. We start back at once.
+- Somebody has parked beautifully, and nobody saw.
+- A wasp and a man have both decided that this is their sandwich.
+- You’ve never seen your own face, only pictures of it. Everybody else has had the real thing.
+= She carries it down again. She writes on it, in pencil: not at the top.
+
+* The class corrects the spelling
+- The tree outside was there before the road. Nobody asked it about the road.
+- Somewhere a choir is about to find out that it has only one tenor.
+- The cheese has been wrapped so carefully that you can’t find where it begins.
+- Lie on the floor for a minute. You’ve had all that ceiling the whole time.
+= The writing on the letter is terrible, so she takes it to the school. The teacher shows it to the class.
+
+* Somebody draws a horse
+- You’ve stopped trying to open the jar. You’re being nice to it instead.
+- On this day in 1969 three people set off for the moon. There’s hardly a good picture of the one who stepped out first. He had the camera.
+- The ice cream is going faster than the person.
+- There’s an eclipse of the moon today. It lasts for less than half an hour, and nobody will be able to see it, anywhere. It’s in all the tables.
+= The class corrects the spelling. Somebody draws a horse.
+
+* Where the street was
+- You can still whistle, or you can’t. You haven’t checked for years.
+- A postcard is on its way from somebody who’ll be home before it.
+- There’s sand in the car. Nobody has been to the beach since the last car.
+- Everybody has one neighbour that they know only by the cough.
+= It’s a good horse. It takes up the whole of the place where the street was.
+
+* The whistle and the frog
+- A man is showing his old school to his children. He says that it was bigger. They’re being very kind.
+- The washing machine has a button that you’ve never pressed. One day.
+- Low in the west after sunset, Jupiter is right beside a star. The star is Regulus. It’s about eighty light years behind, and can’t see.
+- Two people are carrying a sofa upstairs. One of them is saying ‘to me’. So is the other.
+= The school shuts for the holidays. The letter is in the teacher’s drawer, with a whistle, a catapult and a rubber frog.
+
+* Dark in the middle of the day
+- The hotel gives everybody a very small soap. Nobody has ever left one behind.
+- That was July. It was hot, or it wasn’t, and either way somebody has said that it never used to be.
+- Tomorrow the moon crosses the sun. In Europe, Africa or southern Asia, make a small hole in a card tonight, and let the sun shine through it on to the floor. Don’t look at the sun itself.
+- From Spain to Arabia it goes dark today, in the middle of the day. By the Nile it lasts for six minutes. The birds go to bed, and then they have to get up again.
+= It’s dark in the drawer. Yesterday it was dark outside as well. Nobody told the letter.
+
+* The caretaker
+- Somewhere there’s a meeting that could have been a biscuit.
+- You’ve just told somebody a fact. You don’t know where you got it. Nor did the person you got it from.
+- In an empty playground one swing is still moving.
+- Somebody’s uncle grows the best tomatoes in the world. He would like you to take some.
+= The caretaker clears out the drawer. He keeps the whistle. He posts the letter.
+
+* The box on the old road
+- In a cupboard there’s a board game, with a rule that only your family has.
+- In a waiting room once you read the first half of an article. You’ll never find out about the bees.
+- Venus has gone round behind the sun. It’ll be back in the evenings before the end of the year.
+- Shooting stars tonight, dozens of them, if you have the dark for it. Most are no bigger than a grain of sand, and they’ve come a very long way to do that.
+= The box that he used is on the old road. Nobody else has used it since there was a new one.
+
+* The snail
+- The hardest-working word in English is ‘the’. It has never been thanked.
+- Somebody has been working on an apology. By now it’s so good that it seems a pity to use it on you.
+- One window is still lit, very late. From outside it looks like a story. Inside, somebody is cutting their toenails.
+- Millions of people have photographed the moon tonight with their telephones. In every picture it’s a small white dot.
+= A snail has moved into the box. It has eaten one corner of the letter. It didn’t care for the stamps.
+
+* On behalf of the snail
+- You’re at page 31 again. There was somebody on page 32 whom you didn’t remember meeting, so you’ve gone back.
+- Some of the best thinking in the world is done by people looking for the other shoe.
+- For a moment a cloud was exactly a camel. Nobody was ready.
+- The person who’s good at wrapping has gone home, and it’s all up to you.
+= Somebody has complained, on behalf of the snail. A man comes and opens the box.
+
+* Come and look at this
+- In every car there’s a coat that lives there.
+- Somebody has remembered your birthday, on the wrong day, and very warmly.
+- The sea is moving the same stones up and down that it was moving last year. It must be very particular.
+- Nobody has ever finished an eraser. They leave before the end.
+= At the sorting office a man holds the letter up to the light. Then he calls the others over.
+
+* Five answers
+- [Sun] It’s Sunday. At about six o’clock, in a great many houses, somebody will remember the homework.
+- A pigeon is crossing the road on foot. It could fly. It has decided.
+- No moon tonight. It’s gone in for a service.
+- Somebody has new shoes, and is walking as if the floor might say something.
+= They all try to read the address. There are five answers. They send it to the one in the middle.
+
+* The letter in the play
+- Upstairs they’ve stopped for tea. You can hear them agreeing with it.
+- What were you worrying about, on this day last year?
+- A goose has looked at somebody, and they’ve gone the other way round the lake.
+- Every ladder has one person up it, and one person at the bottom saying ‘left a bit’.
+= The one in the middle turns out to be a theatre. They need a letter. Every night an actor takes it out of a drawer, and weeps.
+
+* The critics liked the letter
+- You can tell who really lives in a house. They know about the light switch.
+- Somebody is on the last page of a very long book, reading slowly, so as not to have to come out.
+- ‘I’m not hungry,’ says somebody, and eats half of yours.
+- The evenings are changing, a minute or so at a time, so as not to frighten anybody.
+= The play closes. The critics didn’t think much of it. They all liked the letter.
+
+* A crown, a telephone and a letter
+- The bed is up, and it’s a very good bed, and there’s a bolt left over.
+- The dog has been told that it can’t come. It has decided to hear something else.
+- People used to bring in the harvest by this moon, and stay up late, and fall in love with the wrong person. It was never proved that it was the moon.
+- A man on a bench is explaining something to a very small dog. The dog has some questions.
+= The theatre is selling its things, by the box. In one box there’s a crown, a telephone, and the letter.
+
+* She wanted the telephone
+- You’ve kept the box that it came in. You don’t know why. Nor does anybody else who has.
+- On a beach, somebody who can’t swim is in charge of the towels.
+- All over the world, people are watching a small circle go round on a screen.
+- The plant has been watered today by three different people. It’s being brave.
+= A woman buys the box. She wanted the telephone.
+
+* Round the corner from her sister
+- Day and night are level again. It’s the other one of the two days when everybody gets the same.
+- In your wardrobe is something that belongs to the person you were going to be.
+- The man talking to himself on the stairs is only practising how to tell you something.
+- Somebody has made soup. There was no recipe for it, and it can never happen again.
+= She reads the address, and then she reads it again. It’s round the corner from where her sister used to live. She puts the letter in her coat.
+
+* Three quarters
+- The noise that the car makes has stopped. You must be at the garage.
+- Somebody’s grandmother has just beaten everybody at cards, and says that it was luck.
+- Under the sink there’s a bag that’s full of bags.
+- You’ve come three quarters of the way round, seven hundred million kilometres. You’ll have noticed that the sun keeps to one side.
+= She flies home, and sends the coat to be cleaned.
+
+* The horse goes pale
+- Somebody has asked a question, and the answer is on the slide behind them.
+- On this day in 1957 a metal ball began to go round the earth, saying beep. People went out into their gardens to look up.
+- One person in the family knows a short cut that takes longer. They’re loyal to it.
+- Nobody can describe the taste of water, and everybody can tell when it’s wrong.
+= The letter hasn’t been so clean since January. The horse has gone a little pale.
+
+* With the lost buttons
+- Some of the people you pass in the street are singing, on the inside. You can’t tell which.
+- [Sat] Somewhere there’s a wedding today, and an aunt who has thoughts about the chairs.
+- I wrote this one late at night, and it didn’t come to anything. I’ve left it in.
+- It’s impossible to say ‘don’t worry’ in a way that works.
+= The cleaner finds the letter in the pocket. She pins it to the wall, with the lost buttons.
+
+* Four streets and a gate
+- A visitor said that he’d have a go at the jar. He’s lying down.
+- There’s one shoe at the side of the road. Somebody got home like that.
+- Tonight’s moon comes up huge and yellow, and then thinks better of it.
+- Stand still for long enough in a supermarket, and somebody will ask you where things are.
+= A door opens, and the wind takes the letter. It goes down four streets and under a gate.
+
+* A dog brings it in
+- Saturn is up all night. With a small telescope you can see the rings. The first man who looked thought that it had ears.
+- The map says ‘you are here’. It says so to everybody.
+- The biscuit tin has buttons in it. It always has had. You still look.
+- A child is counting to a hundred, and has got to the long part in the middle.
+= A dog finds the letter, and brings it in. He’s very proud. There are parts of it that he’d like to discuss.
+
+* Forty kilometres
+- Ten weeks left. When you were seven, that was for ever.
+- An email has been signed ‘Best’. Best what?
+- The clouds are doing nothing in particular today, for miles.
+- Before sunrise the moon is near Jupiter again. They’ve met every month. It isn’t what it looks like.
+= The dog’s owner dries it by the stove, and looks at the address for a long time. It’s only forty kilometres away. She’ll post it tomorrow.
+
+* Where she’ll be sure to see it
+- The tap has been mended. You’re certain that you can still hear it.
+- At the back of the cupboard is a tin that came with you from the last place, and the one before that.
+- Somebody is teaching their mother to use the telephone. She taught them to use a spoon.
+- [Sun] In Europe the clocks go back. The one that nobody could change is right again.
+= The letter is by the door, where she’ll be sure to see it.
+
+* She sees it every day
+- A very tall man is folding himself into a very small car. The whole street is behind him.
+- [Wed] Somebody said something kind about you, and you’ll never hear about it. It was on a Wednesday.
+- Every town has a bakery that used to be better.
+- You have a saying that you think is a saying. It’s only your family.
+= She sees it every day.
+
+* She has stopped seeing it
+- You’ve finished the book. It was very good, from about page 40.
+- Somebody with a quick question is looking for a chair.
+- ‘Bookkeeper’ has three double letters in a row, and has never made anything of it.
+- One of the raindrops on the window is going faster than the others. You’ve chosen it. It’s yours.
+= She has stopped seeing it.
+
+* The man who reads the meter
+- One person you know can always tell which way is north. They’ve never needed it.
+- Nobody has ever been told that they look tired, and felt better.
+- ‘I’ll let you go,’ somebody says on the telephone, and means the other thing.
+- The cat is asleep in a square of sun. It has been moving along with it since ten.
+= A man comes to read the meter. He says, do you want me to post that?
+
+* You’ve seen this box before
+- ‘As you all know,’ says the lecturer. Nobody knows.
+- Somebody is taking a very large plant home on the bus. Everybody has a bit of it.
+- In every building in the world there’s an argument about the thermostat.
+- A small boy has asked why, and been told, and asked why.
+= He posts it in a red box at the end of a road. You’ve seen this box before.
+
+* Eleven bills and a birthday card
+- Upstairs came down to say that they’re having some people in. That’s what the furniture was for. You’re invited.
+- At every party there’s somebody who’s in the kitchen, and perfectly happy.
+- Low in the west after sunset, Venus and Mars are almost in the same place. They’re more than a hundred million kilometres apart, and haven’t noticed.
+- You can smell whose turn it is to cook.
+= The letter is at the bottom of the box, under eleven bills and a birthday card.
+
+* The postman isn’t new
+- There are three teaspoons.
+- Somebody can’t move, because a baby has gone to sleep on them. They’ve wanted a drink of water since two.
+- Nobody remembers learning to read. There was a page of marks, and one day it started talking.
+- The thin moon is beside Venus this evening. It’s the same two as in March, and you needn’t get up for it this time.
+= The postman opens the box. He isn’t new any more.
+
+* The right bag
+- Somebody has found your glove, and put it on a railing, so that it’s waving.
+- By December a year is like an old coat. It has things in the pockets.
+- One of your passwords is the name of a dog. He’s been gone for years. You say hello to him most mornings.
+- It takes two people to put the cover on a quilt, and one of them has to go inside.
+= He puts the letter in the right bag. Then he takes it out again, and looks at the stamp.
+
+* Crooked
+- In a school hall somewhere a sheep has forgotten its line. It was ‘baa’.
+- They’re digging up the road again. It’s possible that they’ve lost something.
+- The plant was carried out, because it’s too big, and carried back in, because of how it looked.
+- Your parcel has been left with a neighbour. You’ll have to find out their name.
+= He remembers that stamp. It was his first week. He goes red.
+
+* A great deal of post
+- In a box under the stairs, the lights have been tying themselves together since January.
+- It’s the last full moon of the year. That’s twelve. They were all the same one.
+- Somebody has to buy a present for a person they hardly know. They’re holding a candle.
+- The old calendar isn’t much use now, except for the otters.
+= There’s a great deal of post in December. He puts the letter at the front. It slides to the back.
+
+* Inside his hat
+- One handwriting is so bad that only one other person can read it. They’ve been married for years.
+- The jar is open. A child did it.
+- It was apricots. They’ve kept very well.
+- Everybody says that the year has gone quickly. They all said that January was long.
+= His round is finished, and here is the letter. It was inside his hat. It’s too late to go back tonight.
+
+* Everything that’s written on it
+- The shortest day, or the longest. It still depends on which way up you are.
+- A car full of people is singing. In another car nobody’s speaking. They’re going to the same place.
+- A year ago tonight I was writing this. It was quiet, and I wondered who you’d be.
+- [Sat] Happy Christmas, if you have one. If you haven’t, happy Saturday.
+= No post today. The postman has the letter on his kitchen table. The list, the ring, the pencil, the horse, the bite. It takes him all evening to read the outside.
+
+* Once round
+- [Mon] Nobody knows what day it is. It’s Monday.
+- Next year’s lost glove is somewhere in the house. It’s still one of two.
+- The moon has started again already. It doesn’t wait for the rest of us.
+- Tomorrow night you’ll be back where you began. It was 940 million kilometres. Once round.
+= He brings it himself. It’s a year late, which makes it a day early. It says Happy New Year.
