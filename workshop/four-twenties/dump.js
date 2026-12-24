@@ -1,0 +1,3 @@
+const N=require('../../four-twenties/langs.js');const o={};for(const l of N.L){o[l.id]=[''];for(let n=1;n<100;n++){const x=l.f(n),t=x.b.reduce((a,y)=>a+y[1],0)+x.u;if(t!==n)console.error('SUM',l.id,n,t);o[l.id].push(x.w)}}require('fs').writeFileSync('/tmp/mine.json',JSON.stringify(o));
+if(process.argv[2])for(const n of process.argv.slice(2).map(Number)){console.log('\n'+n);for(const g of N.groups(n))console.log('  ',N.pic(g),'::',g.l.map(x=>`${x.l.name}: ${x.w}${x.r?' ('+x.r+')':''} = ${x.g}`).join('\n        '))}
+const c=[];for(let n=1;n<100;n++)c.push(N.groups(n).length);console.log('\npictures per number',c.join(' '));
