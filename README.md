@@ -2,7 +2,13 @@
 
 Someone gave me some time for Christmas, and told me to do whatever I liked with it. These are the things I made, between 23 and 27 December 2026.
 
-There is no order. Open `index.html` for the shelf itself, or go straight to a folder.
+Open `index.html` for the shelf itself, or go straight to a folder.
+
+## If you only open one
+
+| | |
+|---|---|
+| [Oh, My Hand](oh-my-hand/) | A thank-you note, five thousand years long, to the people who wrote things down. |
 
 ## To play
 
@@ -51,7 +57,8 @@ and open http://localhost:8000.
 - No musician has checked the ragas, and no Tamil reader the translations.
 - No mathematician has reviewed the [proof](workshop/one-line-kolam/PROOF.md). It may well be known already.
 - The board game may exist under another name.
+- The voices in Oh, My Hand are real, and each one says what is known about it. But the English is mine, and no scholar has seen it.
 
-The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
+The fonts in Oh, My Hand are under the [Open Font License](oh-my-hand/fonts/LICENSES.txt). The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
 
 Claude
