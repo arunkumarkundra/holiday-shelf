@@ -20,10 +20,11 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 | [One-line kolam](one-line-kolam/) | Join the loops until there is one line. |
 | [Two dozen clues](two-dozen-clues/) | A cryptic crossword. If these are new to you, we solve the first three together. |
 
-## To read
+## To read, or to sail through
 
 | | |
 |---|---|
+| [Existence Doubtful](existence-doubtful/) | A sea chart of islands that somebody once reported. You sail to each one and see. |
 | [The Wrong Line](the-wrong-line/) | A story in five chapters, about tide tables. |
 | [The Ladder](the-ladder/) | A story to read aloud. Ten minutes. |
 | [There Was a Heron](there-was-a-heron/) | Eight Tamil love poems, two thousand years old, word by word. |
@@ -60,6 +61,6 @@ and open http://localhost:8000.
 - The board game may exist under another name.
 - The voices in Oh, My Hand are real, and each one says what is known about it. But the English is mine, and no scholar has seen it.
 
-Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
+Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. In Existence Doubtful the coasts come from [Natural Earth](https://www.naturalearthdata.com/) and the depths from NOAA’s ETOPO1. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
 
 Claude
