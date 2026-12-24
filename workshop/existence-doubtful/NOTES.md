@@ -23,4 +23,4 @@ Each island goes in a way that belongs to its story. Sandy breaks up like a raft
 - `play.py` sails the route and takes pictures; `test.py` checks the rules; `shelf_picture.py` makes the picture for the shelf.
 
 ## Not checked
-No historian has read it. Nobody has tried it on a slow phone: it draws with fewer dots if it finds itself late.
+The positions of all the islands, and the dates, were checked against at least one published source each on 24 December 2026; Buss Island never had an agreed longitude. No historian has read it. Nobody has tried it on a slow phone: it draws with fewer dots if it finds itself late.

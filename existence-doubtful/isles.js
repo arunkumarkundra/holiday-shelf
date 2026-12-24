@@ -1,11 +1,11 @@
 // The doubtful islands. at = [latitude, longitude]; how = how it goes when you arrive; look = what it looked like from far away.
-// Every sentence about the past has a source in "from". Checked on 24 and 25 December 2026.
+// Every sentence about the past has a source in "from". Checked on 24 December 2026.
 const ISLES=[
 {id:'sandy',name:'Sandy Island',label:'Sandy I.',at:[-19.22,159.93],seen:'Reported in 1876, by a whaling ship.',years:'On the map from 1876 to 2012',
  look:'sand',how:'raft',sky:'#f3cdb9',tint:'#f6dd92',deep:1300,
  here:'There are more than 1,300 metres of water, and no island.',
  tale:['In 1876 a whaling ship, the Velocity, reported breakers here, and some sandy islets. A mapmaker drew them in. Others copied him, and in the end computers copied the maps. Google had it too.',
- 'In 2012 an Australian research ship came by with two charts that disagreed. One showed an island. The other showed 1,400 metres of water. So they went and looked. Afterwards the scientists wrote it an obituary.',
+ 'In 2012 an Australian research ship came by with two maps that disagreed. One showed an island. The other showed 1,400 metres of water. So they went and looked. Afterwards the scientists wrote it an obituary.',
  'The whalers may have seen a raft of pumice, the stone that floats.'],
  from:[['Seton and others, Obituary: Sandy Island (1876–2012), Eos, 2013',''],['The scientific legacy of undiscovering an island, phys.org','https://phys.org/news/2013-04-scientific-legacy-undiscovering-island.html'],['Sandy Island, New Caledonia, Wikipedia','https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia']]},
 {id:'morrell',name:'Morrell Island',label:'Morrell I.',at:[29.95,174.52],seen:'Reported in 1825, by Captain Morrell.',years:'On the map until 1910',also:{label:'Byers I.',at:[28.53,177.07]},
@@ -15,10 +15,10 @@ const ISLES=[
  'He came to be called the biggest liar in the Pacific. But the people who draw the line between today and yesterday had believed him. They bent it, to keep his islands on the same day as Hawaii.',
  'It stayed bent until 1910. Look at the chart: it’s going straight.'],
  from:[['A Brief History of Phantom Islands, Literary Hub','https://lithub.com/a-brief-history-of-phantom-islands/'],['The biggest liar in the Pacific, Map Myths','https://mapmyths.com/blog/benjamin-morrell/'],['The date line from 1910, World Time Zone','https://www.worldtimezone.com/international-date-line-1910-1995.html']]},
-{id:'sarah',name:'Sarah Ann Island',label:'Sarah Ann I.',at:[4,-154.37],seen:'Reported in 1854, by a mother and her daughter.',years:'On the map from the 1850s to the 1930s',
+{id:'sarah',name:'Sarah Ann Island',label:'Sarah Ann I.',at:[4,-154.37],seen:'Reported in 1854, by a captain’s wife and daughter.',years:'On the map from the 1850s to the 1930s',
  look:'coral',how:'eclipse',sky:'#f6e2b4',tint:'#f3e3ac',
  here:'Nothing here. The astronomers were disappointed too.',
- tale:['In 1854 a mother and her daughter, on a whaling ship, both wrote in their journals that they had passed it. Four years later an American company claimed it, for the bird droppings.',
+ tale:['In 1854 the captain of a whaling ship had his wife with him, and their ten-year-old daughter. Both of them kept a log, and both wrote that they had seen it. Four years later an American company claimed it, for the bird droppings.',
  'Then astronomers worked out that on 8 June 1937 the sun would go dark here, for minutes on end. They needed somewhere to stand. Some Germans looked for the island, and then the American navy.',
  'In the end they watched the eclipse from two other islands, which were there.'],
  from:[['Sarah Ann Island, Wikipedia','https://en.wikipedia.org/wiki/Sarah_Ann_Island'],['Sarah Anne Island, The Mariners’ Museum','https://www.marinersmuseum.org/2013/03/sarah-anne-island-by-jessica-eichlin/'],['How a lost island panicked astronomers, Map Myths','https://mapmyths.com/blog/sarah-ann/']]},
@@ -74,7 +74,7 @@ const ISLES=[
  look:'red',how:'fade',sky:'#f7dfb8',tint:'#eab38f',
  here:'Nothing here. It would have been worth a great deal.',
  tale:['Spanish mapmakers put it here in 1539. For more than four hundred years nobody had much reason to come and see.',
- 'Then it was wanted. In 2008 Mexico and the United States were dividing the oil under this sea, and an island here would have moved the line. Mexico’s national university was asked to find it. It found no island, and no sign that there had been one.',
+ 'Then it was wanted. An island here would have moved the line between Mexico’s oil and America’s. The navy came to look in 1997, and the national university in 2009. They found no island, and no sign that there had been one.',
  'Six senators asked whether the Americans had blown it up.'],
  from:[['Bermeja, Wikipedia','https://en.wikipedia.org/wiki/Bermeja']]},
 {id:'moore',berth:[-34,92],name:'New Moore, or South Talpatti',label:'New Moore or S. Talpatti',at:[21.55,89.13],seen:'Reported in the 1970s, after a cyclone.',years:'There from 1970 until about 2010',
