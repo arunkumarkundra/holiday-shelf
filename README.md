@@ -34,6 +34,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [Window Seat](window-seat/) | A night on a night train, from the window. Switch the light off first. Twelve minutes. |
 | [Lamps on the River](lamps-on-the-river/) | Touch the water and a lamp floats away. |
 | [Eight Watches](eight-watches/) | A clock that plays the raga of the hour. |
 | [Birds of the Indoors](birds-of-the-indoors/) | Twelve birds that make the noises in your house. |

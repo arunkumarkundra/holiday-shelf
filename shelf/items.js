@@ -9,6 +9,7 @@ const SHELF=[
 {t:'Birds of the Indoors',i:'birds',u:'birds-of-the-indoors/',d:'Twelve birds that make the noises in your house. Sound on.'},
 {t:'Sky tonight',i:'sky',u:'sky-tonight/',d:'What is up there now, and where to look for it.'}]],
 ['For ten minutes',[
+{t:'Window Seat',i:'seat',u:'window-seat/',d:'A night train, from the window. Switch the light off first.'},
 {t:'Existence Doubtful',i:'doubt',u:'existence-doubtful/',d:'Twelve islands that were on the map. Sail there, and see.'},
 {t:'The Ladder',i:'ladder',u:'the-ladder/',d:'A story to read aloud, about a star, a nail, and some beans.'},
 {t:'There Was a Heron',i:'heron',u:'there-was-a-heron/',d:'Eight Tamil love poems, two thousand years old. Touch any word.'},
