@@ -110,4 +110,5 @@ const y=e=>e.getBoundingClientRect().top;function upd(){const h=innerHeight,H1=d
  sv.querySelectorAll('.v').forEach(p=>p.style.strokeDashoffset=1-u);sv.querySelectorAll('.lf').forEach(g=>g.firstChild.style.transform=`scale(${+g.dataset.u<u-.01?1:0})`);const S=(i,o)=>{const e=document.getElementById(i);if(e)e.style.opacity=o};S('st',hang?1:0);for(const i of['s2','s3','gw'])S(i,lit?1:0);const a=H1.offsetTop-h*1.35,b=H1.offsetTop-h*.75,k=Math.max(0,Math.min(1,(scrollY-a)/(b-a)));document.documentElement.style.setProperty('--n',(k*k*(3-2*k)).toFixed(3));document.querySelector('main').className=k>.46?'nt':''}
 let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;upd()})}},{passive:true});addEventListener('resize',build);build();document.fonts&&document.fonts.ready.then(build);
 }
-</script></body></html>
+</script><!-- a teaspoon --><script src="teaspoon.js"></script><script>{const l=document.getElementById('ld'),b=teaspoon('A',document.body,'position:fixed;--r:180deg;--h:34px;z-index:3'),f=()=>{const W=l.clientWidth,H=l.clientHeight,t=W*1.62,e=H-W*.36,y=e-(e-t)/11.4*8.7;b.style.left=l.getBoundingClientRect().left+W*.57-22+'px';b.style.top=y-13+'px'};f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)}</script><!-- -->
+</body></html>

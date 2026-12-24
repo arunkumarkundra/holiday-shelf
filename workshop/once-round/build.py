@@ -26,6 +26,8 @@ if '--list' in sys.argv:
     for i,(name,L) in enumerate(S):
         print(f'\n{i+1}. {name}')
         for c,t,n in L: day=d.date(2027,1,1)+d.timedelta(k); print('  ',day.strftime('%a %d %b'),'|' if c=='-' else '✉',days[k]); k+=1
+T=[(k,(d.date(2027,1,1)+d.timedelta(k)).month) for k,t in enumerate(days) if 'easpoon' in t]
+if [m for _,m in T]!=[*range(1,13),12]: bad.append(f'teaspoons: one a month and one more in December, not {T}') # round.js finds these days by the word
 op=collections.Counter(re.split(r'[ ,’]',t.lstrip('‘'))[0] for t in days); print('how the lines begin:',op.most_common(14)); print('words',sum(len(t.split()) for t in days),'longest',max(len(t) for t in days)); print('\n'.join(bad) or 'all well')
 if not bad:
     enc=base64.b64encode(json.dumps({'names':[s[0] for s in S],'days':days},ensure_ascii=False,separators=(',',':')).encode()[::-1]).decode()

@@ -85,4 +85,5 @@ let last=0,slow=0;function loop(n){const dt=Math.min(.05,(n-last)/1000||0);if(la
 Q=Math.min(1.25,Math.max(.8,(devicePixelRatio||1)*.6));setup();size();addEventListener('resize',size);tell();requestAnimationFrame(loop);
 window.__r={lamps,stars,step:(s)=>{for(let i=0;i<s*30;i++)step(1/30)},draw,get gl(){return!!gl},get q(){return Q},chime,boot};
 }
-</script></body></html>
+</script><!-- a teaspoon --><script src="teaspoon.js"></script><script>{teaspoon('G',document.getElementById('w'),'left:24px;bottom:calc(88px + env(safe-area-inset-bottom));--r:77deg;--h:46px;filter:brightness(.6) saturate(1.5);animation:tsF 5s ease-in-out infinite alternate');const f=document.createElement('style');f.textContent='@keyframes tsF{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(5px) rotate(4deg)}}@media(prefers-reduced-motion:reduce){#w .tsp{animation:none!important}}';document.head.append(f)}</script><!-- -->
+</body></html>

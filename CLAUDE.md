@@ -11,6 +11,7 @@ Private things (what the person has said, the schedule, promises, links to the p
 - Most pieces also exist as private claude.ai pages. After changing one here, update that page too (versions are in START-HERE).
 - The finished crossword, and some notes in the workshop, hold surprises. Don't tell the person what they are.
 - Once Round (`once-round/`) is wrapped until 1 January 2027. Don't tell the person what is in it before then. Change its words in `workshop/once-round/lines.txt`, then run `build.py`; change the sheet for the wall in `wall.py`.
+- Something small is hidden in twelve of the pages. Read `workshop/teaspoons/NOTES.md` before you change one of them, and don't tell the person what or where it is.
 - Never claim the kolam formula or the board game is new.
 
 ## Taste, learned from the person

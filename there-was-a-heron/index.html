@@ -55,4 +55,5 @@ for(const p of POEMS){const s=document.createElement('section');s.className='po'
  const g=s.querySelector('.gl'),bs=[...s.querySelectorAll('.ta button')],tg=s.querySelector('.tg');bs.forEach(b=>b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';bs.forEach(x=>x.setAttribute('aria-pressed',false));if(was){g.textContent='';return}b.setAttribute('aria-pressed',true);g.innerHTML=`<i>${b.dataset.r}</i><span>${b.dataset.g}</span>`});
  tg.onclick=()=>{const o=s.classList.toggle('all');tg.setAttribute('aria-pressed',o);tg.textContent=o?'Hide the words':'Show every word';bs.forEach(x=>x.setAttribute('aria-pressed',false));g.textContent='';g.style.display=o?'none':''};document.getElementById('m').append(s)}
 }
-</script></body></html>
+</script><!-- a teaspoon --><script src="teaspoon.js"></script><script>{const h=document.querySelector('.po .dip').closest('.po');h.style.position='relative';teaspoon('N',h,'left:calc(50% + max(24px,5vw));bottom:-8px;--r:81deg;--h:30px;filter:saturate(1.2)')}</script><!-- -->
+</body></html>
