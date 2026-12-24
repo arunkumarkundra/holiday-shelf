@@ -322,7 +322,11 @@ function show(){
 }
 function step(t){raf=0;const dt=Math.min(60,t-last||16);last=t;const lo=at(window.scrollY);if(S<lo)S=Math.min(lo,T);const d=T-S;if(d>.3){S+=Math.min(d,Math.max(.12*dt,Math.min(d*(1-Math.exp(-dt/130)),(d>9000?14:6.5)*dt)));show();raf=requestAnimationFrame(step)}else{S=T;show()}}
 function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
-function scrolled(){T=Math.max(T,Math.min(total,at(readY())));if(still)return years();if(T>S)kick();years()}
+// Some viewers show the page in a frame as tall as the page, and scroll the frame. Then nothing scrolls in here, so small markers report which part can be seen.
+const tall='IntersectionObserver'in window&&window!==window.top&&innerHeight>Math.max(1400,(screen.height||0)*1.7),seen=new Set();let far=0;
+function markers(){if(!tall)return;$$('.mk').forEach(e=>e.remove());seen.clear();const io=new IntersectionObserver(es=>{for(const e of es){const y=+e.target.dataset.y;e.isIntersecting?seen.add(y):seen.delete(y)}if(!seen.size)return;const a=[...seen],lo=Math.max(...a),hi=Math.min(...a);if(hi<200&&!far)return;far=Math.max(far,hi+(lo-hi)*.64);if(hi>200||far)scrolled()});
+ for(let y=0;y<document.body.scrollHeight-40;y+=60){const i=document.createElement('i');i.className='mk';i.dataset.y=y;i.style.cssText='position:absolute;left:0;width:1px;height:1px;top:'+y+'px';document.body.append(i);io.observe(i)}ago.hidden=true}
+function scrolled(){T=Math.max(T,Math.min(total,at(tall?(far?far:0):readY())));if(still)return years();if(T>S)kick();years()}
 
 /* ---------- how many years away ---------- */
 const NOW=new Date().getFullYear();
@@ -389,10 +393,10 @@ if(store.get('seen'))$('#back').hidden=false;$('#back a').onclick=e=>{e.preventD
 if(still){$('#rv1').hidden=true;$('#rv2').hidden=false}
 build();if(still){S=T=total;show()}
 let lw=DOC.clientWidth,lh=document.body.scrollHeight,rt=0;
-function relay(){const f=total?S/total:0,i=B.findIndex(b=>S<b.base+b.len),b=B[i],q=b?(S-b.base)/b.len:1,keep=still||S>=total-.5;layout();S=keep?total:(i<0?total:B[Math.min(i,B.length-1)].base+q*B[Math.min(i,B.length-1)].len);T=Math.max(S,Math.min(total,at(readY())));show();kick();years()}
+function relay(){const f=total?S/total:0,i=B.findIndex(b=>S<b.base+b.len),b=B[i],q=b?(S-b.base)/b.len:1,keep=still||S>=total-.5;layout();S=keep?total:(i<0?total:B[Math.min(i,B.length-1)].base+q*B[Math.min(i,B.length-1)].len);T=Math.max(S,Math.min(total,at(tall?far:readY())));show();kick();years()}
 const ro=()=>{clearTimeout(rt);rt=setTimeout(()=>{const a=DOC.clientWidth,h=document.body.scrollHeight;if(a!==lw||Math.abs(h-lh)>1){lw=a;lh=h;relay()}},90)};
 if('ResizeObserver'in window)new ResizeObserver(ro).observe(document.body);addEventListener('resize',ro);addEventListener('load',ro);if(document.fonts)document.fonts.ready.then(ro);
-addEventListener('scroll',scrolled,{passive:true});scrolled();
+addEventListener('scroll',scrolled,{passive:true});markers();scrolled();
 window.__hand={get S(){return S},get T(){return T},get total(){return total},get B(){return B},all(){S=T=total;show()}};
 })();
 </script></body></html>
