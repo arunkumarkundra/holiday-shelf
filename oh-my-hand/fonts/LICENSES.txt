@@ -16,6 +16,8 @@ kufi.woff2
     Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi).
 cyrillic-a.woff2, cyrillic-b.woff2
     Copyright 2025 The Monomakh Project Authors (https://github.com/slavonic/Monomakh/)
+devanagari.woff2 (cut from Tiro Devanagari Sanskrit)
+    Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
 korean.woff2 (cut from Noto Serif CJK)
     Copyright 2017-2023 Adobe (http://www.adobe.com/)
 

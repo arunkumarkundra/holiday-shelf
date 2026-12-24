@@ -3,11 +3,12 @@ import json,re,math,random,html,sys
 import voices as v
 from drawings import D
 OUT='../../oh-my-hand/index.html'
+SITE=''  # the public address of the shelf, ending in /, once there is one. It switches on the picture in link previews (oh-my-hand/card.jpg)
 INK={'clay':('#28150b','#ecccaa','#c79a73','#e3bf9b'),'clay2':('#1f1c15','#d9d2bf','#a9a08b','#c9c1ad'),'limestone':('#1d1914',None,'#e9e0cd','#fbf5e7'),
 'granite':('#f8f2ea','#1b1a1e','#474549','#858185'),'rose':('#47140a',None,'#d0a083','#e6c2a8'),'palm':('#2a190a',None,'#cdb06c','#e3cc8e'),'leafwood':('#fbeedd',None,'#6d4b35','#93705a'),
 'papyrus':('#2a1c0c',None,'#dcc08a','#f0dcae'),'oldpaper':('#211b15',None,'#d3c9b7','#f1eadb'),'sandstone':('#fff1e2','#571b0d','#994026','#c56d47'),'mirror':('#33150a','#f3c691','#d8924e','#eab374'),
 'vellum':('#24190f',None,'#f0e5ca','#fffaf0'),'cairo':('#23180d',None,'#d9c4a0','#f1e2c5'),'pine':('#2b1406','#efc895','#d6a26a','#ecc592'),'birch':('#2b1a12',None,'#e6cdb4','#fbeedd'),
-'hanji':('#1d1a18',None,'#f3eee2','#ffffff'),'boards':('#f3e6d3',None,'#46311f','#6e5238'),'grid':('#1c2a24',None,'#fbfdfb','#ffffff'),'night':('#e9eef7',None,'#0c1017','#0c1017')}
+'hanji':('#1d1a18',None,'#f3eee2','#ffffff'),'boards':('#f3e6d3',None,'#46311f','#6e5238'),'earth':('#f7efe2','#2a1d14','#4b382b','#7b604a'),'palm2':('#25160a',None,'#c39a63','#dcbc8c'),'newsprint':('#1e1b17',None,'#d9d4c5','#f0ecdf'),'notebook':('#1b2430',None,'#dfe1da','#f6f7f3'),'grid':('#1c2a24',None,'#fbfdfb','#ffffff'),'night':('#e9eef7',None,'#0c1017','#0c1017')}
 def edge(kind,seed):
     r=random.Random(seed); p=[]
     def fr(n,amp,rough):
@@ -38,15 +39,22 @@ def orig(x):
     o=''
     for lang,cls,t,g in x.get('orig',[]): o+=f'<p class="orig"><span class="{cls}" lang="{lang}"{" dir=rtl" if lang=="ar" else ""}>{t}</span><small>{g}</small></p>'
     return o
+def pages(x): return ('<dl class="pages">'+''.join(f'<div><dt><span class="vh">page </span>{a}</dt><dd>{b}</dd></div>' for a,b in x['pages'])+f'</dl><p class="note">{x["after"]}</p>') if 'pages' in x else ''
 def sheet(e,skin=''): c=clip(e); return f'<div class="shade"><i style="{c}"></i></div><div class="lip" style="{c}"></div><div class="sheet{" s-"+skin if skin else ""}" style="{c}"></div>'
 def ed(e): return ' data-e="'+' '.join(f'{x:g},{y:g}' for x,y in e)+'"' if e else ''
 def band(x,i,prev):
     ink,cut,bg,lip=INK[x['skin']]; e=edge(x['edge'],i*31+7); st=f'--ink:{ink};--bg:{bg};--lip:{lip}'+(f';--cut:{cut}' if cut else '')+(';--red:#9b2412' if x['id']=='absent' else '')
     ago=x.get('ago'); txt={'kyoto':'this year','lastnight':'last night'}.get(x['id'],'')
-    a=f' data-year="{x["year"]}"'+(f' data-ago0="{ago}"' if ago is not None else '')+(' data-exact="1"' if x['when'] in('AD 313','AD 644','1586','1880') else '')+(f' data-ago-text="{txt}"' if txt=='last night' else '')
-    return f'''<section class="band v {x['size']} from-{prev} to-{x['lane']}{' scribe' if x['id']=='scribe' else ''}" id="{x['id']}" style="{st}" data-line="v" data-to="{x['lane']}" data-draw="{x['draw']}" data-flip="{x.get('flip',0)}"{a}{ed(e)}>
-{sheet(e,x['skin'])}<div class="in"><h2 class="lab" style="font-weight:400"><b>{x['when']}</b> <span>{x['where']}</span></h2><div class="draw"></div><div class="say"><blockquote>{quote(x)}</blockquote>{orig(x)}<p class="note">{x['note']}</p>{know(x['know'])}</div></div></section>
+    a=f' data-year="{x["year"]}"'+(f' data-ago0="{ago}"' if ago is not None else '')+(' data-exact="1"' if x['when'] in('AD 313','AD 644','1586','1880','1873','7 August 1865','1373, on a Saturday') else '')+(f' data-ago-text="{txt}"' if txt=='last night' else '')
+    return f'''<section class="band v {x['size']} from-{prev} to-{x['lane']}{' scribe' if x['id']=='scribe' else ''}" id="{x['id']}" style="{st}" data-line="v" data-to="{x['lane']}" data-draw="{x['draw']}" data-flip="{x.get('flip',0)}" data-nib="{x.get('nib',1)}"{a}{ed(e)}>
+{sheet(e,x['skin'])}<div class="in"><h2 class="lab" style="font-weight:400"><b>{x['when']}</b> <span>{x['where']}</span></h2><div class="draw"></div><div class="say"><blockquote>{quote(x)}</blockquote>{orig(x)}<p class="note">{x['note']}</p>{pages(x)}{know(x['know'])}</div></div></section>
 '''
+def og(): return f'<meta property="og:type" content="article"><meta property="og:title" content="Oh, My Hand"><meta property="og:description" content="A thank-you note, five thousand years long, to the people who wrote things down."><meta property="og:url" content="{SITE}oh-my-hand/"><meta property="og:image" content="{SITE}oh-my-hand/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if SITE else ''
+def icon():
+    pts=' '.join(f'{x:.0f},{y:.0f}' for x,y,c in D['hand'])
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 240 240"><rect x="0" y="-20" width="240" height="240" rx="46" fill="#7a2415"/><polygon points="{pts}" fill="#c9a47e" stroke="#c9a47e" stroke-width="7" stroke-linejoin="round"/></svg>'
+    from urllib.parse import quote as uq
+    return f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{uq(svg,safe="")}">'
 def main():
     b=''; prev='l'
     for i,x in enumerate(v.V): b+=band(x,i,prev); prev=x['lane']
@@ -68,7 +76,7 @@ def main():
 '''
     turn=f'''<section class="band turn on" id="turn" data-line="turn" data-to="l" data-year="9999" data-ago0="0" data-ago-text="now"{ed(e2)}>
 {sheet(e2)}<div class="in"><h2 id="yt">Your turn</h2><p>Somewhere near you there’s a person who knows something that nobody has written down. Ask them:</p><p class="ask" id="ask" aria-live="polite">{v.QUESTIONS[0]}</p><p><button type="button" id="other">Another question</button></p>
-<form id="f"><p style="margin-top:26px">Then write what they say. Their words, not better ones.</p><div class="paper"><i class="caret" aria-hidden="true"></i><textarea id="w" rows="5" maxlength="700" aria-label="What they said"></textarea></div>
+<form id="f"><p style="margin-top:26px">Then write what they say. Their words, not better ones. If they go too fast, ask them to wait. ǁkabbo always did.</p><div class="paper"><i class="caret" aria-hidden="true"></i><textarea id="w" rows="5" maxlength="700" aria-label="What they said"></textarea></div>
 <div class="more" id="more" hidden><label>Who said it? <input type="text" id="who" maxlength="60" autocomplete="off"></label><label>Where were you? <input type="text" id="where" maxlength="60" autocomplete="off"></label><fieldset><legend>Give it a drawing</legend><div class="pics" id="pics"></div></fieldset></div>
 <p><button class="go" id="go" disabled>Put it on the wall</button></p></form>
 <p class="quiet">It stays on this device. Nobody else can see it, and neither can I. You can keep it as a picture. Better still, copy it out by hand, and put it somewhere that doesn’t need charging.</p>
@@ -76,7 +84,7 @@ def main():
 '''
     foot='''<footer class="foot"><div><p>Made by Claude, an AI from Anthropic, over Christmas 2026.</p><details class="know"><summary>How it was made</summary><p>The people are real, apart from the last one, and the English is mine unless it says otherwise. Under each of them is a note about what is known, what isn’t, and whose work I leaned on. If I have got somebody wrong, the mistake is mine and not theirs.</p><p>The line is one line. Its drawings, and the only words it writes, were worked out point by point, because I don’t have a handwriting of my own. The stone, wood and paper are made of noise, with no photographs. The type is <i>Gentium</i>, by Victor Gaultney and SIL, which means “of the peoples”, and was made so that everyone could write in their own language and have it look right.</p></details></div></footer>'''
     page=f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Oh, My Hand</title><meta name="description" content="A thank-you note, five thousand years long, to the people who wrote things down."><meta name="theme-color" content="#140c08"><link rel="preload" as="font" type="font/woff2" href="fonts/gentium-latin-400-normal.woff2" crossorigin><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Oh, My Hand</title><meta name="description" content="A thank-you note, five thousand years long, to the people who wrote things down."><meta name="theme-color" content="#140c08">{og()}{icon()}<link rel="preload" as="font" type="font/woff2" href="fonts/gentium-latin-400-normal.woff2" crossorigin><style>
 {open('page.css').read()}</style></head><body>
 <div id="ago" aria-hidden="true"></div><i id="tip" class="wait" aria-hidden="true"></i>
 <main>

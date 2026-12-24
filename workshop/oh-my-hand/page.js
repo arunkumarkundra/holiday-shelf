@@ -50,7 +50,7 @@ function layout(){
    const post='M'+P[n-1].slice(0,2).map(v=>v.toFixed(1)).join(' ')+curve(P[n-1],t1,C,[0,1],.42,.5)+run(xo,yc,xo,H,seed+3).replace(/^M[^C]*/,'');
    parts=[pre,smooth(P),post];const ys=P.map(p=>p[1]);marks=[[0,y0],[1,Math.max(y0+30,bx.t-8)],[2,bx.t+bx.h-6],[3,H]];px=xo;
   }
-  const big=sec.classList.contains('scribe')||sec.classList.contains('letter'),nib=(wide?1.12:.92)*(big?1.25:1),sw=(wide?1.75:1.5)*(big?1.12:1);
+  const fat=+(sec.dataset.nib||(sec.classList.contains('letter')?1.25:1)),nib=(wide?1.12:.92)*fat,sw=(wide?1.75:1.5)*(1+(fat-1)*.5);
   const sets=[...s._low,...s._nib];
   sets.forEach(g=>{const o=g[0].parentNode.dataset.o;g[0].parentNode.setAttribute('transform',o==='low'?`translate(${(wide?1.5:1.2)},${(wide?1.6:1.3)})`:`translate(${(o*.72*nib).toFixed(2)},${(-o*.62*nib).toFixed(2)})`);g.forEach((p,i)=>{if(parts[i]){p.setAttribute('d',parts[i]);p.style.display='';p.setAttribute('stroke-width',o==='low'?sw+1.2:sw)}else p.style.display='none'})});
   const L=parts.map((_,i)=>s._nib[1][i].getTotalLength()),len=L.reduce((a,b)=>a+b,0);

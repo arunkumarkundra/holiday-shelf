@@ -149,5 +149,14 @@ def boards():
 def cave():
     h=noise(201,3.0,1)*2.2+noise(202,2.0,14,300)*.55; run=noise(203,2.2,2,60,sy=5); pock=dots(204,240,1.2,5,(.7,1.5))
     return col('#a78a6c',(sm(noise(205,2.4,1,7),-.1,1.9)*.45,'#8a6d53'),(sm(noise(206,2.5,1,9),.5,2.3)*.45,'#c4aa8a'),(sm(run,.6,2.4)*.35,'#6f5644'),light(h,s=.13),light(-blur(pock,1.6)*8,s=.12),noise(207,.3,200)*.018)
+@skin
+def palm2():
+    g=noise(211,1.5,3,400,sx=26); g2=noise(212,1.1,30,450,sx=40); rib=np.sin(np.arange(N)*2*np.pi*36/N)[:,None].repeat(N,1).astype(np.float32); fl=sm(noise(213,1.7,6,200,sx=9),1.5,2.7)
+    return col('#c39a63',(sm(g,0,2.2)*.36,'#aa7f4a'),(sm(-g,.3,2.4)*.35,'#d8b684'),g2*.020,rib*.013,(fl*.35,'#85592d'),light(noise(214,2.6,1,20,sx=4)*2,s=.06))
+@skin
+def notebook():
+    f=fibres(221,700,(10,60),1,.4,None,.3,(40,170)); r=np.zeros((N,N),np.float32)
+    for k in range(13): y=int(k*N/13); r[y:y+2]=1
+    return col('#dfe1da',(sm(noise(222,2.5,1,7),.1,2)*.4,'#cfd0c3'),-f*.05,(r*.16,'#7d93a8'),noise(223,1.3,30,400)*.010)
 if __name__=='__main__':
-    for k in (sys.argv[1:] or S): save(k,S[k](),dict(hanji=82,vellum=82,newsprint=80,oldpaper=80,cairo=78,palm=68,granite=50,clay2=52,rose=54).get(k,62))
+    for k in (sys.argv[1:] or S): save(k,S[k](),dict(hanji=82,vellum=82,newsprint=80,oldpaper=80,cairo=78,notebook=80,palm2=68,palm=68,granite=50,clay2=52,rose=54).get(k,62))
