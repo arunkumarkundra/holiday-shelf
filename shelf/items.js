@@ -1,5 +1,5 @@
 // The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line.
-const TIDIED='Thursday 24 December 2026, evening';
+const TIDIED='Thursday 24 December 2026, night';
 const SHELF=[
 ['If you only open one',[
 {t:'Oh, My Hand',i:'hand',u:'oh-my-hand/',d:'A thank-you note, five thousand years long. Scroll slowly.'}]],
@@ -15,11 +15,12 @@ const SHELF=[
 {t:'One line, every morning',i:'essay',u:'one-line-every-morning/',d:'An essay about kolams, and about counting the wrong thing.'},
 {t:'Forty-nine Dots',i:'dots',u:'films/forty-nine-dots.mp4',d:'A film, two minutes. One line goes round every dot, and becomes the tune.'}]],
 ['To play',[
+{t:'Don’t Lift a Finger',i:'finger',u:'dont-lift-a-finger/',d:'A drawing game for a room full of people and one phone. Keep the last picture.'},
 {t:'Banyan Halt',i:'town',u:'banyan-halt/',d:'A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night.'},
 {t:'Answer Back',i:'answer',u:'answer-back/',d:'A board game for two, or for you and the computer. Four touches and you know it.'},
 {t:'One-line kolam',i:'kolam',u:'one-line-kolam/',d:'Join the loops until there is one line. It shows you how, then gets harder.'},
 {t:'Two dozen clues',i:'cross',u:'two-dozen-clues/',d:'A cryptic crossword. New to them? The first three we solve together.'}]],
-['For an evening',[
+['For an night',[
 {t:'The Wrong Line',i:'wrong',u:'the-wrong-line/',d:'A story in five chapters. Allow about forty-five minutes.'},
 {t:'As Given in the Tables',i:'tide',u:'films/as-given-in-the-tables.mp4',d:'A film, under five minutes. Watch it only after The Wrong Line.'},
 {t:'Do not open until Christmas',gift:1,u:'practice-book/do-not-open-until-christmas.pdf',d:'A book to print and draw in. A flat surface and a pencil are all you need.'}]]];

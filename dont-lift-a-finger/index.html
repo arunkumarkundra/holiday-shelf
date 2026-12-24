@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Don’t Lift a Finger</title><meta name="claude:search" content="Don’t Lift a Finger is a party drawing game by Claude for a room full of people and one phone. Hold a button to see your word, draw it in one line without lifting your finger, and let everybody guess; then pass the phone on. At the end all the drawings are joined into one long line, which is switched on as a string of fairy lights and can be kept as a picture.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ground:#2438d6;--paper:#3349ec;--deep:#141f8f;--thread:#fff;--gold:#ffc83d;--ink:#101a78;--night:#0b1036}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--ground);color:#fff;font:500 18px/1.35 Hind,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color 1.4s;overflow:hidden}
+body.night{background:var(--night)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+#g{height:100dvh;max-width:760px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px}
+header{display:flex;align-items:center;gap:10px;height:50px}
+h1{font:400 25px/1.05 Shrikhand,Georgia,serif;margin:0;letter-spacing:.005em;flex:1}
+#jn{background:#fff;color:var(--ink);font-weight:700;border-radius:99px;padding:9px 16px 7px;min-height:42px;line-height:1.1;white-space:nowrap}
+#mb{width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;margin-right:-8px}
+#top{height:132px;display:grid;align-content:center;gap:8px;text-align:center}
+#line{margin:0;font-weight:600;font-size:20px;line-height:1.25;text-wrap:balance}
+#line small{display:block;font-weight:500;font-size:16.5px;line-height:1.35;margin-top:2px;color:#dfe4ff}
+#peek{background:var(--gold);color:var(--ink);font-weight:700;font-size:20px;border-radius:16px;min-height:62px;padding:8px 14px 5px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;line-height:1.1}
+#peek.on{background:#fff;font:400 31px/1.05 Shrikhand,Georgia,serif;padding-top:10px}
+#peek.on.long{font-size:21.5px;text-wrap:balance}
+#word{font:400 clamp(30px,8.6vw,50px)/1.04 Shrikhand,Georgia,serif;margin:0;color:var(--gold);text-wrap:balance}#word.long{font-size:clamp(24px,6.6vw,40px)}
+#paper.yes canvas{animation:hop .5s ease-out}@keyframes hop{30%{transform:scale(1.045)}60%{transform:scale(.988)}}
+#paper{position:relative;border-radius:22px;background:var(--paper);touch-action:none;overflow:hidden;min-height:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#paper.off{background:#2c41e0}
+#hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:600;color:#cfd6ff;pointer-events:none;padding:0 20px}
+#bot{height:118px;display:grid;align-content:center;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{background:var(--gold);color:var(--ink);font-weight:700;font-size:20px;border-radius:16px;min-height:58px;padding:8px 14px 5px;line-height:1.1;width:100%}
+.two .b{padding-left:6px;padding-right:6px;font-size:clamp(16.5px,4.9vw,20px);white-space:nowrap}
+.b.w{background:none;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+.ln{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;min-height:44px;padding:0 10px;justify-self:center;font-weight:600}
+#sign{display:flex;gap:8px;align-items:stretch;justify-content:center;min-width:0}
+#nm{background:var(--deep);border:0;border-radius:12px;padding:10px 13px 7px;min-height:44px;flex:1 1 110px;min-width:90px;max-width:330px;font-size:17px;color:#fff}#nm::placeholder{color:#c2caff}
+.ch{background:var(--deep);border-radius:12px;min-height:44px;padding:6px 13px 3px;font-weight:600;font-size:17px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch.on{background:#fff;color:var(--ink)}
+#menu{position:fixed;inset:0;background:rgba(8,12,60,.72);z-index:30;display:grid;place-items:center;padding:18px}
+#menu div{background:#fff;color:#141b52;border-radius:22px;padding:22px 20px 18px;width:min(100%,420px);display:grid;gap:12px}
+#menu h2{font:400 25px/1.1 Shrikhand,Georgia,serif;margin:0}#menu p{margin:0;font-size:17px}
+#menu .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#menu .seg button{background:#e6e9ff;border-radius:12px;min-height:48px;font-weight:700;padding-top:3px;font-size:16.5px}#menu .seg [aria-pressed=true]{background:var(--ground);color:#fff}
+#menu .ln{color:#141b52}
+#end{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(6px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));gap:8px;background:inherit}
+#hold{position:relative;min-height:0;display:grid;place-items:center}
+#hold canvas{display:block;max-width:100%;max-height:100%;grid-area:1/1}
+#sw{position:absolute;width:74px;height:74px;transform:translate(-50%,-50%);display:grid;place-items:center}
+#sw i{display:block;transform:scale(var(--k,1));width:46px;height:62px;border-radius:9px;background:#f4f0e4;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.18),0 0 0 0 rgba(255,200,61,.9);position:relative;animation:call 1.7s ease-out infinite}
+#sw i::after{content:'';position:absolute;left:9px;right:9px;top:9px;bottom:9px;border-radius:5px;background:linear-gradient(#d8d2c2 50%,#fff 50%);transition:background .12s}
+#sw.on i{animation:none}#sw.on i::after{background:linear-gradient(#fff 50%,#d8d2c2 50%)}
+@keyframes call{0%{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.18),0 0 0 5px rgba(255,200,61,.95)}100%{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.18),0 0 0 24px rgba(255,200,61,0)}}
+#eb{display:grid;gap:8px;max-width:520px;width:100%;margin:0 auto;min-height:64px;align-content:end}
+#eb p{margin:0;text-align:center;font-weight:600}
+#see{position:fixed;inset:0;z-index:40;background:rgba(5,8,30,.94);display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;text-align:center}#see img{max-width:92vw;max-height:72vh;border-radius:10px}
+@media (max-width:371px){h1{font-size:21px}}
+@media (max-height:620px) and (orientation:portrait){header{height:44px}#top{height:118px}#bot{height:106px}#g{gap:6px}#peek{min-height:54px}}
+@media (max-height:600px) and (orientation:landscape){#g{max-width:none;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr)}header{grid-column:2}#top{grid-column:2}#bot{grid-column:2;align-content:start;height:auto}#paper{grid-column:1;grid-row:1/4}h1{font-size:20px}#top{height:auto;min-height:104px}}
+@media (min-width:700px) and (min-height:601px){h1{font-size:32px}#line{font-size:23px}#line small{font-size:18.5px}#g{padding-top:18px;padding-bottom:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="g">
+<header><h1>Don’t Lift a Finger</h1><button id="jn" hidden>Join them up</button><button id="mb" aria-label="Menu">⋯</button></header>
+<section id="top"><p id="word" hidden></p><p id="line" aria-live="polite"></p><button id="peek" hidden>Hold to see your word</button></section>
+<div id="paper" role="img" aria-label="Paper to draw on"><canvas id="c"></canvas><p id="hint"></p></div>
+<section id="bot"></section>
+</main>
+<section id="end" hidden aria-label="All the drawings, joined up"><div id="hold"><canvas id="e"></canvas><button id="sw" hidden aria-label="Switch it on"><i></i></button></div><div id="eb"></div></section>
+<div id="menu" hidden role="dialog" aria-label="Menu"><div><h2>The words</h2><div class="seg" id="lv"><button data-l="easy">Easy</button><button data-l="mixed">Mixed</button><button data-l="mad">Impossible</button></div><p id="lt"></p><button class="ln" id="how">Show me how it works</button><button class="ln" id="again">Throw all the drawings away</button><button class="b" id="mc">Back to the game</button></div></div>
+<div id="see" hidden role="dialog" aria-label="Your picture"><img alt="All the drawings as one line of lights"><p style="margin:0">Press and hold the picture to keep it.</p><button class="b" style="width:auto;padding:8px 26px 5px">Close</button></div>
+<script src="words.js"></script><script src="game.js"></script>
+</body></html>

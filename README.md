@@ -14,6 +14,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [Don’t Lift a Finger](dont-lift-a-finger/) | A drawing game for a room full of people and one phone. |
 | [Banyan Halt](banyan-halt/) | A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night. |
 | [Answer Back](answer-back/) | A board game for two, or for one and the computer. It was found by letting 800 sets of rules play against themselves. |
 | [One-line kolam](one-line-kolam/) | Join the loops until there is one line. |
