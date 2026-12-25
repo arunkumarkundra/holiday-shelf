@@ -35,6 +35,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [Soft Pedal](soft-pedal/) | Six short piano pieces about one house on one day, played on a real piano’s recordings. With sheet music. |
 | [Window Seat](window-seat/) | A night on a night train, from the window. Switch the light off first. Twelve minutes. |
 | [Lamps on the River](lamps-on-the-river/) | Touch the water and a lamp floats away. |
 | [Eight Watches](eight-watches/) | A clock that plays the raga of the hour. |
@@ -66,9 +67,10 @@ and open http://localhost:8000.
 
 - No musician has checked the ragas, and no Tamil reader the translations.
 - No mathematician has reviewed the [proof](workshop/one-line-kolam/PROOF.md). It may well be known already.
+- Nobody has played the piano pieces at a piano.
 - The board game may exist under another name.
 - The voices in Oh, My Hand are real, and each one says what is known about it. But the English is mine, and no scholar has seen it.
 
-Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. In Existence Doubtful the coasts come from [Natural Earth](https://www.naturalearthdata.com/) and the depths from NOAA’s ETOPO1. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
+Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. In Existence Doubtful the coasts come from [Natural Earth](https://www.naturalearthdata.com/) and the depths from NOAA’s ETOPO1. The piano in Soft Pedal is the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm (CC BY 3.0), shortened and evened out. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
 
 Claude
