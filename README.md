@@ -18,6 +18,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 | [Banyan Halt](banyan-halt/) | A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night. |
 | [Answer Back](answer-back/) | A board game for two, or for one and the computer. It was found by letting 800 sets of rules play against themselves. |
 | [One-line kolam](one-line-kolam/) | Join the loops until there is one line. |
+| [Do not open until Christmas](practice-book/do-not-open-until-christmas.pdf) | A present, open since Christmas morning: a kolam practice book to print and draw in. |
 | [Two dozen clues](two-dozen-clues/) | A cryptic crossword. If these are new to you, we solve the first three together. |
 
 ## To read, or to sail through

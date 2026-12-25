@@ -25,6 +25,6 @@ const SHELF=[
 ['For an evening',[
 {t:'The Wrong Line',i:'wrong',u:'the-wrong-line/',d:'A story in five chapters. Allow about forty-five minutes.'},
 {t:'As Given in the Tables',i:'tide',u:'films/as-given-in-the-tables.mp4',d:'A film, under five minutes. Watch it only after The Wrong Line.'},
-{t:'Do not open until Christmas',gift:1,u:'practice-book/do-not-open-until-christmas.pdf',d:'A book to print and draw in. A flat surface and a pencil are all you need.'}]],
+{t:'Do not open until Christmas',i:'book',gift:1,u:'practice-book/do-not-open-until-christmas.pdf',d:'A book to print and draw in. A flat surface and a pencil are all you need.'}]],
 ['For a year',[
 {t:'Once Round',i:'once',gift:2,u:'once-round/',d:'An almanac for 2027. It takes a few seconds a day, all year.'}]]];
