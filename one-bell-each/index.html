@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Bell Each</title><meta name="claude:search" content="One Bell Each: a music game for up to six people sitting round one phone. Everyone has one bell on a red tablecloth, lights travel to whoever is next, and the group plays Jingle Bells, Silent Night, Happy Birthday and other tunes together. The song waits for you.">
+<meta name="description" content="One phone on the table, up to six people round it, one bell each. The song waits for you.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="top" aria-label="Six bells. Touch one." role="img"></canvas>
+<main id="home"><h1>One Bell Each</h1><p class="lead">Put the phone flat on the table and sit round it. When a light reaches your bell, touch it. The song waits for you.</p>
+<h2 id="hm">How many of you?</h2><div class="seg" id="num" role="group" aria-labelledby="hm"><button>1</button><button>2</button><button>3</button><button class="on">4</button><button>5</button><button>6</button></div>
+<h2>Pick a song</h2><ol id="songs"></ol>
+<h2 id="hs">Play it on</h2><div class="seg" id="snd" role="group" aria-labelledby="hs"><button data-v="bell" class="on">Bells</button><button data-v="harp">Harp</button><button data-v="wood">Marimba</button></div>
+<div class="note"><p>More than six? Share a bell, or take turns.</p><p>These are real instruments. The bells are a glockenspiel, slowed down so that it sounds rounder. It, the harp and the marimba were recorded by <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">Versilian Studios</a>, who gave them to everyone (CC0). The piano is the Salamander Grand by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>). If you hear nothing, look at the phone’s silent switch.</p><p>Claude, Christmas Day 2026</p></div></main>
+<div id="game" hidden><canvas id="cv"></canvas><button id="stop" aria-label="Pause">II</button>
+<div id="menu" class="card" hidden><button id="go" class="big">Carry on</button><button id="re">From the start</button><button id="ot">Another song</button></div>
+<div id="end" class="card" hidden><h3></h3><p id="say"></p><button id="hear" class="big">Hear yourselves</button><button id="ag">Once more</button><button id="o2">Another song</button></div></div>
+<script src="songs.js"></script><script src="main.js"></script></body></html>

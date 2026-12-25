@@ -15,6 +15,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 | | |
 |---|---|
 | [Don’t Lift a Finger](dont-lift-a-finger/) | A drawing game for a room full of people and one phone. |
+| [One Bell Each](one-bell-each/) | One phone on the table, up to six people round it, and a bell for each. The song waits for you. |
 | [Banyan Halt](banyan-halt/) | A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night. |
 | [Answer Back](answer-back/) | A board game for two, or for one and the computer. It was found by letting 800 sets of rules play against themselves. |
 | [One-line kolam](one-line-kolam/) | Join the loops until there is one line. |
@@ -71,6 +72,6 @@ and open http://localhost:8000.
 - The board game may exist under another name.
 - The voices in Oh, My Hand are real, and each one says what is known about it. But the English is mine, and no scholar has seen it.
 
-Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. In Existence Doubtful the coasts come from [Natural Earth](https://www.naturalearthdata.com/) and the depths from NOAA’s ETOPO1. The piano in Soft Pedal is the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm (CC BY 3.0), shortened and evened out. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
+Every page keeps its fonts beside it, in a `fonts` folder with their licences (nearly all are under the SIL Open Font License), so nothing here asks another website for anything. In Existence Doubtful the coasts come from [Natural Earth](https://www.naturalearthdata.com/) and the depths from NOAA’s ETOPO1. The bells, harp and marimba in One Bell Each are from [VS Chamber Orchestra: Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0). The piano there and in Soft Pedal is the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm (CC BY 3.0), shortened and evened out. The star positions in Sky tonight come from [d3-celestial](https://github.com/ofrohn/d3-celestial); its licence is [here](sky-tonight/d3-celestial-license.txt).
 
 Claude

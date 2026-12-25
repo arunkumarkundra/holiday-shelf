@@ -1,5 +1,6 @@
 # Opens a page in WebKit, the engine behind Safari on iPhones, and takes pictures. Needs: apt-get install gir1.2-webkit2-4.1 python3-gi python3-gi-cairo xvfb
 # Run: xvfb-run -a -s "-screen 0 1600x1400x24" python3.12 webkit_look.py steps.json     steps: {"url":..,"w":390,"h":800,"steps":[["js","..."],["wait",500],["shot","/tmp/a.png"],["get","expression"]]}
+# If the page comes out blank or the run hangs: run it with WEBKIT_DISABLE_COMPOSITING_MODE=1 (seen on 25 December).
 import sys,json,os
 os.environ.setdefault('WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS','1'); os.environ.setdefault('GDK_BACKEND','x11'); os.environ.setdefault('LIBGL_ALWAYS_SOFTWARE','1')
 import gi
