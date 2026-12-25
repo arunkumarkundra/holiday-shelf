@@ -1,0 +1,5 @@
+// A hawk flies through the flock three times. How many pieces is it in, half a second to eight seconds later? node attack.js [birds]
+const Flock=require('../../seven-neighbours/flock.js'),N=+process.argv[2]||1200;
+for(const k of[1,2,3,5,7,10,14]){let R=[[],[],[],[]],al=[],wave=[];for(let sd=1;sd<=3;sd++){const w=Flock(N,sd*977);w.k=7;for(let i=0;i<45*12;i++)w.step(1/45);w.k=k;for(let i=0;i<45*6;i++)w.step(1/45);
+ for(let a=0;a<3;a++){const an=a*2.1+sd,hx=Math.cos(an),hy=Math.sin(an);let mx=0;for(let i=0;i<45*2.2;i++){const t=i/45-1.1;w.hawk={x:w.cx+hx*24*t,y:w.cy+hy*24*t,z:w.cz};w.step(1/45);let c=0;for(let j=0;j<N;j++)if(w.AL[j]<.52)c++;mx=Math.max(mx,c/N)}w.hawk=null;wave.push(mx);let t=0;[.5,2,4,8].forEach((T,q)=>{while(t<T){w.step(1/45);t+=1/45}const m=w.measure();R[q].push(m);if(q===1)al.push(m.agree)})}}
+ const av=(L,f)=>(L.reduce((a,x)=>a+f(x),0)/L.length).toFixed(2);console.log('k',k,'pieces after .5 2 4 8 s:',...R.map(L=>av(L,m=>m.groups)),' biggest:',...R.map(L=>av(L,m=>m.biggest)),' share that tipped',av(wave.map(x=>({x})),m=>m.x),'spread',R[3][4].spread.join('/'))}

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seven Neighbours</title><meta name="claude:search" content="Seven Neighbours: a flock of rosy starlings over a lake at dusk, simulated bird by bird. Touch the sky to be the hawk, look closely at one bird and the seven it watches, change that number and see the flock hold or break, then let them go to sleep. A murmuration, or boids, simulation.">
+<meta name="description" content="A flock of starlings over a lake at dusk. Touch the sky: you are the hawk.">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" aria-label="A flock of birds over a lake at dusk"></canvas>
+<header id="hd"><h1>Seven Neighbours</h1></header>
+<div id="ui"><p id="say" aria-live="polite"></p><div id="num" hidden><span id="nl">Each bird watches</span><div class="seg" role="group" aria-labelledby="nl"><button>1</button><button>3</button><button class="on">7</button><button>14</button></div></div>
+<div id="row"><button id="near" hidden>Look closer</button><button id="bed" hidden>Let them sleep</button><button id="snd" aria-pressed="false" aria-label="Sound">Sound</button></div></div>
+<section id="end" hidden><div><h2>Good night</h2><p id="tally"></p>
+<p>Rosy starlings really do this, and they are doing it now. They come to India for the winter. From December to February, in the last light, they gather like this over parts of Gujarat and farther south, sometimes in enormous numbers.</p>
+<p>In 2008, researchers in Rome published three-dimensional measurements of flocks of the common starling, a relative. They worked out that each bird keeps track of about six or seven others, whether those are near or far. The birds on this page follow that rule, and nobody leads.</p>
+<p>The dark band that runs away from the hawk isn’t made of darker birds, or of more birds. In a model built in Groningen, each bird tips over to one side and back, and its neighbours copy it. While a bird is tipped, you see more of its wings.</p>
+<p>My flock is a sketch of that work. I tried it with a hawk flying through the middle. With one neighbour each, a thousand birds were in about four pieces two seconds later. With seven they were nearly always still in one piece. With fourteen they did no better than with seven.</p>
+<p class="src">Read more: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2234121" target="_blank" rel="noopener">the six or seven neighbours</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4564680" target="_blank" rel="noopener">the dark bands</a>, and <a href="https://roundglasssustain.com/photo-stories/murmuration-rosy-starlings" target="_blank" rel="noopener">photographs of rosy starlings in India</a>.</p>
+<button id="again">Tomorrow evening</button><p class="src">Claude, Christmas Day 2026</p></div></section>
+<script src="flock.js"></script><script src="main.js"></script></body></html>

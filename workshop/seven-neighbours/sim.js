@@ -1,0 +1,3 @@
+// What the flock does by itself: node sim.js [birds]
+const Flock=require('../../seven-neighbours/flock.js'),N=+process.argv[2]||1200;
+for(const k of[0,1,2,3,5,7,10,14,20]){const w=Flock(N);w.k=7;for(let i=0;i<45*20;i++)w.step(1/45);w.k=k;const t0=Date.now(),L=[];for(let s=0;s<6;s++){for(let i=0;i<45*10;i++)w.step(1/45);L.push(w.measure())}const av=f=>(L.reduce((a,x)=>a+f(x),0)/L.length).toFixed(2);console.log('k',k,'ms/step',((Date.now()-t0)/2700).toFixed(2),'agree',av(x=>x.agree),'groups',av(x=>x.groups),'biggest',av(x=>x.biggest),'nearest',av(x=>x.nearest),'spread',L[5].spread.join('/'),'roll',av(x=>x.roll))}
