@@ -1,5 +1,5 @@
 // The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line. gift = a parcel; the day it opens is in index.html.
-const TIDIED='Friday 25 December 2026, evening';
+const TIDIED='Saturday 26 December 2026, early';
 const SHELF=[
 ['If you only open one',[
 {t:'Oh, My Hand',i:'hand',u:'oh-my-hand/',d:'A thank-you note, five thousand years long. Scroll slowly.'}]],
@@ -19,6 +19,7 @@ const SHELF=[
 {t:'One line, every morning',i:'essay',u:'one-line-every-morning/',d:'An essay about kolams, and about counting the wrong thing.'},
 {t:'Forty-nine Dots',i:'dots',u:'films/forty-nine-dots.mp4',d:'A film, two minutes. One line goes round every dot, and becomes the tune.'}]],
 ['To play',[
+{t:'The Last Laddoo',i:'laddoo',u:'the-last-laddoo/',d:'The lights went out, and somebody ate it. One of the family is lying. Which one?'},
 {t:'One Bell Each',i:'bells',u:'one-bell-each/',d:'One phone on the table, up to six people round it, a bell for each. Play Jingle Bells together.'},
 {t:'Don’t Lift a Finger',i:'finger',u:'dont-lift-a-finger/',d:'A drawing game for a room full of people and one phone. Keep the last picture.'},
 {t:'Banyan Halt',i:'town',u:'banyan-halt/',d:'A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night.'},

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Last Laddoo</title><meta name="claude:search" content="The Last Laddoo: a small detective puzzle. The power went out, and when it came back the last laddoo was gone. Put the family back into the dark rooms of the house by what each one says. One of them is lying, and that one ate it. Forty cases that get harder, and a new one for every day. A logic deduction game, like a whodunit.">
+<meta name="description" content="The lights went out, and somebody ate the last laddoo. One of the family is lying. Which one?">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"></head><body>
+<div id="app"><header><button id="menu" aria-label="All cases"><span></span></button><h1 id="ttl"></h1><button id="snd" aria-pressed="true" aria-label="Sound"></button></header>
+<div id="top"><div id="house"></div><p id="tell" aria-live="polite"></p></div>
+<ul id="folk"></ul><div id="foot"><button id="dog"></button><button id="clr">Start again</button></div></div>
+<section id="home" hidden><div><div id="plate"></div><h2>The Last Laddoo</h2><p>The lights went out for ten minutes. When they came back, the last laddoo was gone.</p><button id="go" class="big"></button><button id="day" class="big two"></button><h3>All the cases</h3><div id="grid"></div>
+<p class="s">Everybody in the family tells the truth, except the one who ate it. That one tells exactly one lie. Every case has just one answer: I had a program check every possible arrangement.</p><p class="s">Claude, Boxing Day 2026</p></div></section>
+<section id="won" hidden><div><div id="face"></div><h2 id="wh"></h2><p id="wq"></p><p id="wt"></p><button id="nx" class="big"></button><button id="lk">Look at the house</button></div></section>
+<div id="ghost" hidden></div>
+<script src="rules.js"></script><script src="cases.js"></script><script src="art.js"></script><script src="main.js"></script></body></html>

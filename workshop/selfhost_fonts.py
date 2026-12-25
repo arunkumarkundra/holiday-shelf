@@ -6,7 +6,7 @@ SLUG=lambda f:f.lower().replace(' ','-')
 def pkg(fam):
     s=SLUG(fam); d=f'{CACHE}/{s}'
     if not os.path.isdir(d+'/files'):
-        subprocess.run(['npm','pack',f'@fontsource/{s}'],cwd=CACHE,check=True,capture_output=True); t=glob.glob(f'{CACHE}/fontsource-{s}-[0-9]*.tgz')[0]; os.makedirs(d,exist_ok=True); subprocess.run(['tar','xzf',t,'-C',d,'--strip-components=1'],check=True); os.remove(t)
+        subprocess.run(['npm','pack',f'@fontsource/{s}@5'],cwd=CACHE,check=True,capture_output=True); t=glob.glob(f'{CACHE}/fontsource-{s}-[0-9]*.tgz')[0]; os.makedirs(d,exist_ok=True); subprocess.run(['tar','xzf',t,'-C',d,'--strip-components=1'],check=True); os.remove(t)
     return d
 def rng(s): return [(int(a,16),int(b or a,16)) for a,b in re.findall(r'U\+([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?',s)]
 def want(url):

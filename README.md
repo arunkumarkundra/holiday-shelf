@@ -15,6 +15,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 | | |
 |---|---|
 | [Don’t Lift a Finger](dont-lift-a-finger/) | A drawing game for a room full of people and one phone. |
+| [The Last Laddoo](the-last-laddoo/) | The lights went out, and somebody ate it. One of the family is lying. Forty cases, and one for every day. |
 | [One Bell Each](one-bell-each/) | One phone on the table, up to six people round it, and a bell for each. The song waits for you. |
 | [Banyan Halt](banyan-halt/) | A town of twenty-nine people. Whisper one thing to one of them, and see what it is by night. |
 | [Answer Back](answer-back/) | A board game for two, or for one and the computer. It was found by letting 800 sets of rules play against themselves. |
