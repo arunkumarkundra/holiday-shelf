@@ -27,6 +27,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [Three Warnings](three-warnings/) | 26 December 2004: a word, a lesson and a telephone call that worked, and what to know by heart. |
 | [Existence Doubtful](existence-doubtful/) | A sea chart of islands that somebody once reported. You sail to each one and see. |
 | [The Wrong Line](the-wrong-line/) | A story in five chapters, about tide tables. |
 | [The Ladder](the-ladder/) | A story to read aloud. Ten minutes. |

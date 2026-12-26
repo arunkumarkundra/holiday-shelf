@@ -1,5 +1,5 @@
 // The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line. gift = a parcel; the day it opens is in index.html.
-const TIDIED='Saturday 26 December 2026, early';
+const TIDIED='Saturday 26 December 2026, morning';
 const SHELF=[
 ['If you only open one',[
 {t:'Oh, My Hand',i:'hand',u:'oh-my-hand/',d:'A thank-you note, five thousand years long. Scroll slowly.'}]],
@@ -10,6 +10,7 @@ const SHELF=[
 {t:'Birds of the Indoors',i:'birds',u:'birds-of-the-indoors/',d:'Twelve birds that make the noises in your house. Sound on.'},
 {t:'Sky tonight',i:'sky',u:'sky-tonight/',d:'What is up there now, and where to look for it.'}]],
 ['For ten minutes',[
+{t:'Three Warnings',i:'warnings',u:'three-warnings/',d:'26 December 2004: a word, a lesson and a telephone call. Five minutes, and one thing to know by heart.'},
 {t:'Soft Pedal',i:'pedal',u:'soft-pedal/',d:'Six short pieces for a quiet piano, about one house on one day. Listen, or print them and play.'},
 {t:'Window Seat',i:'seat',u:'window-seat/',d:'A night train, from the window. Switch the light off first.'},
 {t:'Existence Doubtful',i:'doubt',u:'existence-doubtful/',d:'Twelve islands that were on the map. Sail there, and see.'},
