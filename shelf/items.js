@@ -20,6 +20,7 @@ const SHELF=[
 {t:'One line, every morning',i:'essay',u:'one-line-every-morning/',d:'An essay about kolams, and about counting the wrong thing.'},
 {t:'Forty-nine Dots',i:'dots',u:'films/forty-nine-dots.mp4',d:'A film, two minutes. One line goes round every dot, and becomes the tune.'}]],
 ['To play',[
+{t:'Open Me Slowly',i:'box',u:'open-me-slowly/',d:'A wooden box with five locks. Get in, put something in it, and hand the phone to somebody.'},
 {t:'The Last Laddoo',i:'laddoo',u:'the-last-laddoo/',d:'The lights went out, and somebody ate it. One of the family is lying. Which one?'},
 {t:'One Bell Each',i:'bells',u:'one-bell-each/',d:'One phone on the table, up to six people round it, a bell for each. Play Jingle Bells together.'},
 {t:'Don’t Lift a Finger',i:'finger',u:'dont-lift-a-finger/',d:'A drawing game for a room full of people and one phone. Keep the last picture.'},

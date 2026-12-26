@@ -14,6 +14,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [Open Me Slowly](open-me-slowly/) | A box of inlaid rosewood with five locks and no instructions. Get in, put a note inside, shut the lid, and hand it to somebody. |
 | [Don’t Lift a Finger](dont-lift-a-finger/) | A drawing game for a room full of people and one phone. |
 | [The Last Laddoo](the-last-laddoo/) | The lights went out, and somebody ate it. One of the family is lying. Forty cases, and one for every day. |
 | [One Bell Each](one-bell-each/) | One phone on the table, up to six people round it, and a bell for each. The song waits for you. |

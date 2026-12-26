@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Open Me Slowly</title><meta name="description" content="A wooden box with five locks. Open it, put something in, and hand it to somebody.">
+<meta name="claude:search" content="Open Me Slowly: a 3D puzzle box of inlaid rosewood with five locks and no instructions. Open it, write or draw a note inside, shut the lid, and pass the phone to somebody who has to open it.">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" aria-label="A wooden puzzle box. Drag to turn it, touch its parts to try them."></canvas>
+<header id="top"><h1 id="title">Open Me Slowly</h1><p id="tag"></p></header>
+<p id="say" role="status" aria-live="polite"></p>
+<nav id="bar"><button id="hint">Hint</button><button id="snd" aria-pressed="true">Sound on</button></nav>
+<div id="veil" hidden><div id="paper"><div id="read"><div id="words"></div><canvas id="drawn" width="600" height="400"></canvas><p id="sig"></p></div>
+<form id="write" hidden><div class="to"><label for="to">For</label><input id="to" maxlength="24" autocomplete="off"></div><div id="pad"><textarea id="txt" maxlength="240" aria-label="Your note" placeholder="Write something"></textarea><canvas id="ink" width="600" height="400" aria-label="Draw with a finger"></canvas></div><div class="tools"><button type="button" id="mode">Draw instead</button><button type="button" id="undo" hidden>Rub out</button></div><div class="to"><label for="from">From</label><input id="from" maxlength="24" autocomplete="off"></div><fieldset id="hard"><label><input type="radio" name="h" value="0" checked><span>All five locks</span></label><label><input type="radio" name="h" value="1"><span>Three, for small hands</span></label></fieldset></form></div>
+<div id="acts"></div></div>
+<script src="main.js"></script></body></html>
