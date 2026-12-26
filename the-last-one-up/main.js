@@ -51,5 +51,7 @@ function loop(){const c=A.currentTime;if(!A.paused){const n=performance.now()/10
 go.onclick=()=>{if(A.paused){if(A.ended||A.currentTime>T.end-1.5)seek(0);A.play().catch(()=>say('Touch Play once more.'))}else A.pause()};A.onplay=()=>{on=true;go.textContent='Pause';pos.hidden=false;p0=A.currentTime;t0=performance.now()/1000};A.onpause=()=>{go.textContent='Play'};A.onended=()=>{go.textContent='Again';say('Good night.')};
 pos.oninput=()=>{const v=pos.value/1000*T.end;seek(v);p0=v;t0=performance.now()/1000;draw(p0,true)};
 for(const k of K)G[k].onclick=()=>{if(state[k])return;const c=$('#sub');cap='?';c.textContent=k[0].toUpperCase()+k.slice(1)+'.'};
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')||null}catch{}})();
+document.querySelector('a[download]').onclick=async e=>{if(!window.claude)return;e.preventDefault();const l=e.currentTarget,w=l.textContent,n='The Last One Up.mp3';l.textContent='One moment…';try{const d=await(await fetch('the-last-one-up.mp3')).blob();if(dl)await dl.save({filename:n,data:d});else{const a=document.createElement('a');a.href=URL.createObjectURL(d);a.download=n;document.body.append(a);a.click();a.remove()}l.textContent='Saved'}catch{l.textContent='That didn’t work here'}setTimeout(()=>l.textContent=w,4000)};
 draw(0,false);requestAnimationFrame(loop);window.__u={draw,seek,M,T};
 }
