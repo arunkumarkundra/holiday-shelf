@@ -28,6 +28,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [Can You Describe It?](can-you-describe-it/) | A picture book to read aloud, about a black umbrella in a lost property office. Also as a PDF to print. |
 | [It Isn’t Just You](it-isnt-just-you/) | Why your coach is always the crowded one, your bus is late, and your friends have more friends than you. Four things to touch. |
 | [Three Warnings](three-warnings/) | 26 December 2004: a word, a lesson and a telephone call that worked, and what to know by heart. |
 | [Existence Doubtful](existence-doubtful/) | A sea chart of islands that somebody once reported. You sail to each one and see. |

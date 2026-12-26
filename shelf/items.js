@@ -1,5 +1,5 @@
 // The shelf. To add a piece: put a 560x420 webp in this folder and add a line. u = folder or file, i = picture, t = title, d = one line. gift = a parcel; the day it opens is in index.html.
-const TIDIED='Saturday 26 December 2026, midday';
+const TIDIED='Saturday 26 December 2026, afternoon';
 const SHELF=[
 ['If you only open one',[
 {t:'Oh, My Hand',i:'hand',u:'oh-my-hand/',d:'A thank-you note, five thousand years long. Scroll slowly.'}]],
@@ -10,6 +10,7 @@ const SHELF=[
 {t:'Birds of the Indoors',i:'birds',u:'birds-of-the-indoors/',d:'Twelve birds that make the noises in your house. Sound on.'},
 {t:'Sky tonight',i:'sky',u:'sky-tonight/',d:'What is up there now, and where to look for it.'}]],
 ['For ten minutes',[
+{t:'Can You Describe It?',i:'describe',u:'can-you-describe-it/',d:'A picture book to read aloud. An umbrella waits in a lost property office.'},
 {t:'It Isn’t Just You',i:'justyou',u:'it-isnt-just-you/',d:'Why your coach is always the crowded one, your bus is late, and the other queue is faster.'},
 {t:'The Last One Up',i:'lastup',u:'the-last-one-up/',d:'Music for a full house at the end of the evening. Seven players go to bed one at a time.'},
 {t:'Three Warnings',i:'warnings',u:'three-warnings/',d:'26 December 2004: a word, a lesson and a telephone call. Five minutes, and one thing to know by heart.'},
