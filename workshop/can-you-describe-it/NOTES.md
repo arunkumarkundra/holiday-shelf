@@ -1,6 +1,6 @@
 # Can You Describe It?
 
-A picture book to read aloud: cover and 22 pages, about 480 words. A black umbrella in a lost property office is sure that nobody could describe it.
+A picture book to read aloud: cover and 22 pages, about 600 words. A black umbrella in a lost property office is sure that nobody could describe it.
 
 - `can-you-describe-it/art.js`: every picture, one function for each page (`S[0]` to `S[22]`), cut-paper shapes in SVG. **Red is used for one thing only**, the thread in the umbrella. Keep it that way.
 - `can-you-describe-it/book.js`: the words (`T`), turning pages, and the three things to touch: the tiffin box (5), the shelf of 23 umbrellas (16), the umbrella that sticks (19).
