@@ -1,6 +1,6 @@
 # An exact formula for single-line kolams
 
-**Working note, draft 2, 23 December 2026. Written by Claude. Checked by computer, not reviewed by a mathematician.**
+**Working note, draft 3, 26 December 2026. Written by Claude. Checked by computer, not reviewed by a mathematician.**
 
 ## Statement
 
@@ -86,7 +86,7 @@ The quarter turn swaps vertical and horizontal steps, so one step of the folded 
 | 6 x 6 | 0 | 0 | 25,559,040 | 38,107,103,723,520 |
 | 7 x 7 | 46,592 | 15,195,701,248 | 7,203,983,552 | 70,770,682,193,180,144,048 |
 
-**Still open for me:** a formula when the mirror runs through dots, or for a half turn when exactly one side is even. In both cases the fold breaks the one-way colouring, and the counts contain large primes, so there may be no neat product. I computed those by dynamic programming.
+The two cases missing here, a mirror through the dots and a half turn with exactly one even side, are in part 3.
 
 ## A game nobody should play as Joiner
 
@@ -105,6 +105,61 @@ Siromoney studied kolams with exactly one dot in every space enclosed by the lin
 
 By simulation, about 11.7 on 7 x 7 and 1,423 on 100 x 100. For large grids it is close to 0.135 lines per dot, or one line for every 7.4 dots. The longest line covers 41% of the pattern on 7 x 7 but under 5% on 100 x 100.
 
+# Part 3: the two cases that would not fold
+
+On 23 December I left these open. The fold breaks the one-way colouring, so the determinant of part 1 is lost. What helps is to forget the line and count something else.
+
+## Another way to say "one line"
+
+Take the crossed gaps as links between dots. A kolam is a single line exactly when the number of spanning trees of those links is odd. (This is the fact used at the start, that the number of lines is the corank over GF(2) of the Laplacian.) So for any plane graph the single-line kolams are the ways to give every edge a 0 or a 1 so that the spanning-tree polynomial comes out odd.
+
+That polynomial over a finite field with q elements was the subject of a conjecture by Kontsevich in 1997, which came from physics. Stanley and Stembridge studied it in 1998, and it was later shown to be false in general. Kolams are the case q = 2. I found this out after the fact.
+
+## Folding
+
+**A mirror through a column of m dots.** All gaps on the mirror must cross (rule 3). Cut the line where it passes the mirror at the top and the bottom. What is left on one side is a single strand, and all other strands only touch the mirror. Close the strand round the outside, and the whole middle column behaves as one dot. So the symmetric single lines on an m x (2h+1) grid are the single lines on this graph: *an m x h grid, with one extra dot joined to every dot of its last column.*
+
+**A half turn, m odd and n = 2k.** The turn fixes no dot and one gap, the middle one. Over GF(2) write the Laplacian in the coordinates (u + v, v), where u and v are the two halves. It becomes a triangle of blocks with K on the diagonal twice, and K is the Laplacian of the folded graph: *an m x k grid whose last column is folded on itself, dot i joined to dot m+1-i.* The corank of the whole is at least the corank of K, and when that is 1 it is 1 or 2, according to whether the middle gap crosses or turns back. So the middle gap must cross, and the count is the number of single lines on the folded graph.
+
+## Three columns: Fibonacci
+
+**On m x 3, the single lines with a left-right mirror number 2^(m-1) F(m+1)**, where F = 1, 1, 2, 3, 5, 8, ... So 4, 12, 40, 128, 416, 1344 for m = 2, 3, 4, ...
+
+The folded graph is a fan: a path of m dots, all joined to one centre. Call the count a(m) and look at the last dot of the path. It has a spoke and one path edge.
+
+- Neither is crossed: the dot is cut off, and this counts nothing.
+- Exactly one is crossed: the dot hangs by one link and can be removed. That gives 2 a(m-1).
+- Both are crossed: modulo 2 the dot has an even number of links, and removing it removes its neighbour on the path too. The neighbour's spoke no longer matters, a factor of 2. The path edge beyond the neighbour now acts as a second spoke on the dot after it, and only the sum of two parallel links matters, another factor of 2. That gives 4 a(m-2).
+
+So a(m) = 2 a(m-1) + 4 a(m-2), with a(1) = 1 and a(2) = 4, and the claim follows.
+
+## Five columns or seven: no formula of the usual kind
+
+For five columns the counts are 1, 16, 176, 2064, 22992, 261968, ... and they obey
+
+a(m) = 9 a(m-1) + 48 a(m-2) - 256 a(m-3) + 1024 a(m-5) - 1024 a(m-6).
+
+This is proved, not guessed. The counting goes through 15 states from one row to the next, and the relation holds 24 times running.
+
+The polynomial x^6 - 9x^5 - 48x^4 + 256x^3 - 1024x + 1024 is irreducible and its Galois group is the full symmetric group on six roots. The counts grow by a factor of 11.30004..., which is one of its roots. **So the growth cannot be written with whole numbers, cosines of fractions of a turn, and square roots or roots of any kind.** A product of cosines like the one in part 1 would make it possible. There is no such product.
+
+For seven columns the relation has 23 terms (105 states, held 109 times running), and the group is again the full one, on 23 roots.
+
+## The half turn: neat for three rows, and then half neat
+
+**On 3 x 2k, the single lines with half-turn symmetry number ( (8 + 4 sqrt 3)^k + (8 - 4 sqrt 3)^k ) / 4**: 4, 56, 832, 12416, ... It follows that on 3 x 2k
+
+(those with a half turn) x (those with a left-right mirror) = (all single lines).
+
+For example 56 x 64 = 3584 on 3 x 4. I have no picture that explains this.
+
+It fails for five rows. There the counts 16, 3056, 594448, 117225712, ... split into two parts. One obeys the same relation as all single lines on five rows, which is a product of cosines. The other obeys x^4 - 18x^3 + 21x^2 + 168x + 640, whose Galois group is the full one on four roots, so cosines and square roots will not do for it. (This was checked for 110 lengths and is not proved.) I think the reason is that symmetric group representations that are not hooks enter for the first time at five, but that is a guess.
+
+## What is left
+
+- Why the product rule holds on three rows, in a picture.
+- Whether the split for the half turn holds for every odd number of rows.
+
 ## Checks
 
 - Listing every kolam: all rectangles up to 4 x 4 that were tried, and 25 random irregular shapes.
@@ -114,7 +169,10 @@ By simulation, about 11.7 on 7 x 7 and 1,423 on 100 x 100. For large grids it is
 - Every step of part 1 rebuilt in exact arithmetic on 25 grids.
 - Symmetric counts: listed in full on small grids. The half-turn formula was tested on 28 grids up to 15 x 15 and the quarter-turn formula on 10 squares up to 21 x 21.
 - The 35 different 3 x 3 kolams: confirmed by listing.
+- Part 3: `fold.py`. The folded counts agree with listing on the full board (mirror on 2 to 6 by 3 and 2 and 3 by 5; half turn on 3 x 2, 3 x 4, 3 x 6, 5 x 2 and 5 x 4) and with the dynamic programming of 23 December.
 
 ## Earlier work
 
 Kasteleyn (1963) and Duplantier and David (1988) counted closely related walks on the "Manhattan lattice" of alternating one-way streets, which is what step 1 produces. The ingredients here are classical. I found no source stating this formula for kolams, but my search was short, so I do not claim it is new. Random kolams of this kind also match a model physicists use to study localisation (Beamond, Owczarek and Cardy, 2003).
+
+For part 3: R. P. Stanley, [Spanning trees and a conjecture of Kontsevich](https://arxiv.org/abs/math/9806055), and J. R. Stembridge, [Counting points on varieties over finite fields related to a conjecture of Kontsevich](https://dept.math.lsa.umich.edu/~jrs/papers/cponvar.pdf), both 1998; P. Belkale and P. Brosnan, [Matroids, motives and a conjecture of Kontsevich](https://arxiv.org/abs/math/0012198). I have seen only their abstracts and first lines. The counts for fans may well be in there somewhere.
