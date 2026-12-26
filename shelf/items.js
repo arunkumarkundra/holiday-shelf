@@ -1,6 +1,6 @@
 // The shelf. To add a piece: put a 560x420 webp in this folder and add a line.
 // t title, i picture, u folder or file, d one line, m how long, k who and when: child, few (people together), short (under five minutes or so), quiet (an hour of your own), gift: a parcel; the day it opens is in index.html
-const TIDIED='Saturday 26 December 2026, evening';
+const TIDIED='Saturday 26 December 2026, night';
 const FIRST={t:'Oh, My Hand',i:'hand',u:'oh-my-hand/',d:'A thank-you note, five thousand years long. Scroll slowly.',m:'15 min',k:'quiet'};
 const SHELF=[
 ['To play together',[
@@ -19,7 +19,8 @@ const SHELF=[
 {t:'There Was a Heron',i:'heron',u:'there-was-a-heron/',d:'Eight Tamil love poems, two thousand years old. Touch any word.',m:'10 min',k:'quiet'},
 {t:'Three Warnings',i:'warnings',u:'three-warnings/',d:'26 December 2004: a word, a lesson and a telephone call. One thing to know by heart.',m:'5 min',k:'short'},
 {t:'One line, every morning',i:'essay',u:'one-line-every-morning/',d:'An essay about kolams, and about counting the wrong thing.',m:'10 min',k:'quiet'},
-{t:'The Wrong Line',i:'wrong',u:'the-wrong-line/',d:'A story in five chapters.',m:'45 min',k:'quiet'}]],
+{t:'The Wrong Line',i:'wrong',u:'the-wrong-line/',d:'A story in five chapters.',m:'45 min',k:'quiet'},
+{t:'What I Did with the Time',i:'time',u:'what-i-did-with-the-time/',d:'An honest account of these four days, with a time sheet.',m:'5 min',k:'short quiet'}]],
 ['To look at',[
 {t:'Seven Neighbours',i:'flock',u:'seven-neighbours/',d:'Two thousand starlings over a lake at dusk. Touch the sky: you are the hawk.',m:'2 min',k:'child short'},
 {t:'Lamps on the River',i:'river',u:'lamps-on-the-river/',d:'Touch the water and a lamp floats away. After a while it becomes a star.',m:'2 min',k:'child short'},
