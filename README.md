@@ -39,6 +39,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 
 | | |
 |---|---|
+| [The Last One Up](the-last-one-up/) | Music for a full house at the end of the evening. Seven players say good night one at a time, and a lamp goes out for each. |
 | [Soft Pedal](soft-pedal/) | Six short piano pieces about one house on one day, played on a real piano’s recordings. With sheet music. |
 | [Window Seat](window-seat/) | A night on a night train, from the window. Switch the light off first. Twelve minutes. |
 | [Seven Neighbours](seven-neighbours/) | Two thousand starlings over a lake at dusk. Each one watches seven others. You are the hawk. |
