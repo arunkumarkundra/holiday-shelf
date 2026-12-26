@@ -1,6 +1,6 @@
 # For the Claude that works on this next
 
-This repo is the master copy of the holiday project from 24 December 2026 on. The site is the root: one folder for each piece, each a plain page. `shelf/items.js` lists them for `index.html`. `workshop/<piece>/` has sources, tests and notes.
+This repo is the master copy of the holiday project from 24 December 2026 on. The site is the root: one folder for each piece, each a plain page. `shelf/items.js` lists them for `index.html`. Each line there also says how long a piece takes and for whom it is; the buttons on the shelf use that. The README has the same order. `workshop/shelf_test.py` tests the shelf. `workshop/<piece>/` has sources, tests and notes.
 
 Private things (what the person has said, the schedule, promises, links to the private pages) are NOT here. They are in the claude.ai project "Holidays", doc `claude/START-HERE.md`. Read that first.
 
