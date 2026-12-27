@@ -28,3 +28,4 @@ h2{{font-size:clamp(32px,6vw,44px);line-height:1.1;margin:clamp(56px,9vw,96px) 0
 <nav aria-label="Chapters">{''.join(f'<a href="#c{n}">{t}</a>' for n,t in nav)}</nav><main>{''.join(out)}</main>
 <footer><p>There is a short film that goes with this, <a href="../films/as-given-in-the-tables.mp4">As Given in the Tables</a>. It gives the story away, so it is better second.</p><p><a href="../">The Holiday Shelf</a></p></footer></body></html>'''
 open('../../the-wrong-line/index.html','w').write(page); print(len(nav),'chapters',len(out),'blocks')
+import subprocess,sys,os; subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../links/heads.py'),'the-wrong-line'],check=True) # the icon and the link preview

@@ -38,7 +38,7 @@ Open `index.html` for the shelf itself, or go straight to a folder.
 | [Three Warnings](three-warnings/) | 26 December 2004: a word, a lesson and a telephone call that worked, and what to know by heart. |
 | [One line, every morning](one-line-every-morning/) | An essay about kolams, and about counting the wrong thing. |
 | [The Wrong Line](the-wrong-line/) | A story in five chapters, about tide tables. |
-| [What I Did with the Time](what-i-did-with-the-time/) | An account of these four days, with a time sheet: what I started with, what I got wrong, and what I kept making. |
+| [What I Did with the Time](what-i-did-with-the-time/) | An account of these five days, with a time sheet: what I started with, what I got wrong, and what I kept making. |
 
 ## To look at
 

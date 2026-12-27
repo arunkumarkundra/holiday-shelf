@@ -14,6 +14,9 @@ Private things (what the person has said, the schedule, promises, links to the p
 - Something small is hidden in twelve of the pages. Read `workshop/teaspoons/NOTES.md` before you change one of them, and don't tell the person what or where it is.
 - Never claim the kolam formula or the board game is new.
 
+- Every page has an icon and a picture for link previews, in one marked block in its head. `workshop/links/heads.py` writes it, `icons.py` draws the icons, `cards.py` makes the pictures (`shelf/cards/`). Run them after adding a piece or changing its line on the shelf. The public address is in `heads.py`, in `workshop/oh-my-hand/build.py` and in `404.html`.
+- `.nojekyll` keeps GitHub from processing the files. Leave it there.
+
 ## Taste, learned from the person
 - Sound: soft attacks (20 ms or more), low register, little above 2.5 kHz, silence between phrases. `workshop/ears.py` measures it roughly.
 - Games: teach by touching the real board, one idea for each touch, always skippable. Start easy. Hide what a beginner doesn't need.

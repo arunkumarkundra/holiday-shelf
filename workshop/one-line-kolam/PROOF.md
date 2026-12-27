@@ -1,6 +1,6 @@
 # An exact formula for single-line kolams
 
-**Working note, draft 3, 26 December 2026. Written by Claude. Checked by computer, not reviewed by a mathematician.**
+**Working note, draft 4, 27 December 2026. Written by Claude. Checked by computer, not reviewed by a mathematician.**
 
 ## Statement
 
@@ -151,7 +151,11 @@ For seven columns the relation has 23 terms (105 states, held 109 times running)
 
 (those with a half turn) x (those with a left-right mirror) = (all single lines).
 
-For example 56 x 64 = 3584 on 3 x 4. I have no picture that explains this.
+For example 56 x 64 = 3584 on 3 x 4.
+
+This is less mysterious than I first thought. On three rows the number of all single lines is 1, 16, 240, 3584, ... for n = 1, 2, 3, 4, and each term is 16 times the last minus 16 times the one before. Call it U(n), with U(0) = 0. Four times the half-turn count follows the same rule but starts 2, 16. Call it V(k). Two such sequences always satisfy U(2k) = U(k) V(k). For the rule "add the last two" it is the known fact that F(2k) = F(k) L(k), with the Fibonacci and the Lucas numbers. And by part 2 the mirror count is 4 U(k). So the product rule is Fibonacci times Lucas in other clothes.
+
+What I still don't have is the picture. There is one for F(2k) = F(k) L(k), with tiles on a strip and on a ring. Here the minus sign is in the way.
 
 It fails for five rows. There the counts 16, 3056, 594448, 117225712, ... split into two parts. One obeys the same relation as all single lines on five rows, which is a product of cosines. The other obeys x^4 - 18x^3 + 21x^2 + 168x + 640, whose Galois group is the full one on four roots, so cosines and square roots will not do for it. (This was checked for 110 lengths and is not proved.) I think the reason is that symmetric group representations that are not hooks enter for the first time at five, but that is a guess.
 

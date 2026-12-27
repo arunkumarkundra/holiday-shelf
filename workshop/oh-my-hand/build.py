@@ -3,7 +3,7 @@ import json,re,math,random,html,sys
 import voices as v
 from drawings import D
 OUT='../../oh-my-hand/index.html'
-SITE=''  # the public address of the shelf, ending in /, once there is one. It switches on the picture in link previews (oh-my-hand/card.jpg)
+SITE='https://arunkumarkundra.github.io/holiday-shelf/'  # the public address of the shelf, ending in /. It gives the picture in link previews (oh-my-hand/card.jpg)
 INK={'clay':('#28150b','#ecccaa','#c79a73','#e3bf9b'),'clay2':('#1f1c15','#d9d2bf','#a9a08b','#c9c1ad'),'limestone':('#1d1914',None,'#e9e0cd','#fbf5e7'),
 'granite':('#f8f2ea','#1b1a1e','#474549','#858185'),'rose':('#47140a',None,'#d0a083','#e6c2a8'),'palm':('#2a190a',None,'#cdb06c','#e3cc8e'),'leafwood':('#fbeedd',None,'#6d4b35','#93705a'),
 'papyrus':('#2a1c0c',None,'#dcc08a','#f0dcae'),'oldpaper':('#211b15',None,'#d3c9b7','#f1eadb'),'sandstone':('#fff1e2','#571b0d','#994026','#c56d47'),'mirror':('#33150a','#f3c691','#d8924e','#eab374'),
